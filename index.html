@@ -70,6 +70,7 @@
       transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
     }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--sky), var(--sky-dark)); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-soft { background: var(--ice-2); color: var(--navy); border: 1px solid var(--border); }
@@ -174,6 +175,8 @@
       padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
       background: var(--ice-2); color: var(--navy); border: 1px solid var(--border);
     }
+    .pill-live { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .pill-warn { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
 
     /* Practice Panel */
     .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -247,6 +250,7 @@
         </div>
       </div>
       <div class="row">
+        <span id="aiStatus" class="pill">AI: Auto</span>
         <span id="audioStatus" class="pill">Voice: Ready</span>
         <button class="btn-soft btn-sm" id="openCardBtn">Score Card</button>
         <button class="btn-ghost btn-sm" id="openSettingsBtn">Settings</button>
@@ -434,15 +438,15 @@
     <div class="modal">
       <h3 style="color:var(--navy);margin-bottom:8px">App Settings</h3>
       <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">
-        Optional: connect a secure Backend Proxy URL (recommended for students) or paste a Gemini API key only on your own device for testing.
+        Live Gemini AI runs automatically through <b>/api/gemini</b> on Netlify — leave both boxes blank for normal student use. Only fill these to override for testing.
       </p>
       <div class="field">
-        <label for="proxyInput">Backend Proxy URL (from config.json / Netlify)</label>
-        <input id="proxyInput" type="url" placeholder="https://your-site.netlify.app/.netlify/functions/coach" />
+        <label for="proxyInput">Backend Proxy URL (optional override)</label>
+        <input id="proxyInput" type="text" placeholder="/api/gemini (default — automatic)" />
       </div>
       <div class="field">
         <label for="apiKeyInput">Personal Test Gemini API Key (local only)</label>
-        <input id="apiKeyInput" type="password" placeholder="Optional — leave blank for built-in coach" />
+        <input id="apiKeyInput" type="password" placeholder="Optional — leave blank to use Netlify proxy" />
       </div>
       <div class="row" style="justify-content:flex-end;margin-top:12px">
         <button class="btn-ghost btn-sm" id="closeSettingsBtn">Close</button>
@@ -456,6 +460,8 @@
 
   <script>
     // -------- State & Config --------
+    const DEFAULT_PROXY_PATH = "/api/gemini";
+
     const state = {
       name: localStorage.getItem("dt_name") || "",
       batch: localStorage.getItem("dt_batch") || "TECH POINT",
@@ -488,7 +494,8 @@
       samasya: { en: "problem / issue", s: "I solved this problem with my team." },
       madad: { en: "help / support", s: "Could you please help me with this step?" },
       tayari: { en: "preparation", s: "I am doing daily preparation for interviews." },
-      chूक: { en: "mistake", s: "I learned from my mistake and fixed it." },
+      "चूक": { en: "mistake", s: "I learned from my mistake and fixed it." },
+      "chूक": { en: "mistake", s: "I learned from my mistake and fixed it." },
       chook: { en: "mistake", s: "I learned from my mistake and fixed it." },
       mehnat: { en: "hard work", s: "With regular hard work, I can improve fast." },
       anubhav: { en: "experience", s: "It was a very good learning experience." },
@@ -498,6 +505,32 @@
     };
 
     const el = (id) => document.getElementById(id);
+
+    function escHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function setAiBadge(mode) {
+      const badge = el("aiStatus");
+      badge.classList.remove("pill-live", "pill-warn");
+      if (mode === "live") {
+        badge.textContent = "AI: Live Gemini";
+        badge.classList.add("pill-live");
+      } else if (mode === "thinking") {
+        badge.textContent = "AI: Thinking...";
+      } else if (mode === "local") {
+        badge.textContent = "AI: Built-in";
+        badge.classList.add("pill-warn");
+      } else {
+        badge.textContent = "AI: Auto";
+      }
+    }
 
     // -------- Remote config.json Loader --------
     fetch("./config.json?t=" + Date.now())
@@ -655,6 +688,28 @@
       el("fillerCount").textContent = m ? m.length : 0;
     }
 
+    function parseCoachJson(rawText) {
+      if (!rawText) return null;
+      const cleaned = rawText
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch {
+        const start = cleaned.indexOf("{");
+        const end = cleaned.lastIndexOf("}");
+        if (start !== -1 && end > start) {
+          try {
+            return JSON.parse(cleaned.slice(start, end + 1));
+          } catch {
+            return null;
+          }
+        }
+        return null;
+      }
+    }
+
     // -------- Simple Local Indian-English Coaching Engine --------
     function localAnalyze(raw) {
       let s = raw.trim();
@@ -724,29 +779,95 @@
       countFillers(raw);
 
       let res = localAnalyze(raw);
+      let usedLiveAi = false;
 
-      // Optional live Gemini call through secure proxy or local test key
-      const endpoint = state.proxyUrl
-        ? state.proxyUrl
-        : state.apiKey
-          ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${state.apiKey}`
-          : "";
+      const coachName = state.coach === "meera" ? "Meera" : "Aryan";
+      const helpLang = el("langHelpSelect").value;
+      const customProxy = state.proxyUrl.trim();
+      const customKey = state.apiKey.trim();
 
-      if (endpoint) {
-        try {
-          el("stageStateText").textContent = "Coach thinking...";
-          const prompt = `You are Coach ${state.coach === "meera" ? "Meera" : "Aryan"} at TECH POINT (India). Reply strictly in JSON with keys: score (40-98 number), better (simple polite Indian English), casual (simple friendly version), simple (very short easy English), explain (1 short line in ${el("langHelpSelect").value}), swaps (Hard->Easy words or 'Looks simple!'), followUp (1 short natural follow-up question). Student mode: ${state.mode}. Student said: "${raw}"`;
-          const r = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
-          });
-          if (r.ok) {
-            const d = await r.json();
-            const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (txt) res = { ...res, ...JSON.parse(txt) };
+      const useDirectKey = !customProxy && Boolean(customKey);
+      const endpoint = useDirectKey
+        ? "[https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent](https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent)"
+        : (customProxy || DEFAULT_PROXY_PATH);
+
+      const headers = { "Content-Type": "application/json" };
+      if (useDirectKey) headers["x-goog-api-key"] = customKey;
+
+      const systemText = [
+        `You are Coach ${coachName} at TECH POINT (India), helping students speak simple, confident Indian English.`,
+        "Respond ONLY with a single raw JSON object (no markdown fences, no extra text) with these exact keys:",
+        "- score: integer from 40 to 98",
+        "- better: corrected sentence in simple polite Indian English",
+        "- casual: corrected sentence in friendly everyday English",
+        "- simple: very short easy-to-speak version",
+        `- explain: 1 short encouraging line explaining the main improvement in ${helpLang}`,
+        "- swaps: hard-to-easy word swaps like 'regarding -> about', or 'Already simple!'",
+        "- mistake: 1 short grammar rule if the student made a real mistake, otherwise empty string \"\"",
+        "- followUp: 1 short natural follow-up question for the student"
+      ].join("\n");
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
+      el("checkBtn").disabled = true;
+      el("checkBtn").textContent = "Checking...";
+      el("stageStateText").textContent = "Coach thinking...";
+      setAiBadge("thinking");
+
+      try {
+        const r = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          signal: controller.signal,
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemText }] },
+            contents: [{
+              role: "user",
+              parts: [{ text: `Practice mode: ${state.mode}\nPrompt: ${PROMPTS[state.mode] || ""}\nStudent answer: ${raw}` }]
+            }],
+            generationConfig: { maxOutputTokens: 500 }
+          })
+        });
+
+        if (r.ok) {
+          const d = await r.json();
+          const parts = d?.candidates?.[0]?.content?.parts || [];
+          const txt = parts
+            .filter((p) => !p.thought && typeof p.text === "string")
+            .map((p) => p.text)
+            .join("")
+            .trim();
+          const parsed = parseCoachJson(txt);
+          if (parsed && typeof parsed === "object") {
+            const numScore = Number(parsed.score);
+            res = {
+              score: Number.isFinite(numScore) ? Math.max(40, Math.min(98, Math.round(numScore))) : res.score,
+              better: typeof parsed.better === "string" && parsed.better.trim() ? parsed.better.trim() : res.better,
+              casual: typeof parsed.casual === "string" && parsed.casual.trim() ? parsed.casual.trim() : res.casual,
+              simple: typeof parsed.simple === "string" && parsed.simple.trim() ? parsed.simple.trim() : res.simple,
+              explain: typeof parsed.explain === "string" && parsed.explain.trim() ? parsed.explain.trim() : res.explain,
+              swaps: typeof parsed.swaps === "string" && parsed.swaps.trim() ? parsed.swaps.trim() : res.swaps,
+              followUp: typeof parsed.followUp === "string" && parsed.followUp.trim() ? parsed.followUp.trim() : res.followUp
+            };
+            if (typeof parsed.mistake === "string" && parsed.mistake.trim()) {
+              const tip = parsed.mistake.trim();
+              if (!state.mistakes.includes(tip)) {
+                state.mistakes.unshift(tip);
+                state.mistakes = state.mistakes.slice(0, 8);
+              }
+            }
+            usedLiveAi = true;
           }
-        } catch (e) {}
+        }
+      } catch (e) {
+        // Fallback smoothly to built-in analyzer
+      } finally {
+        clearTimeout(timer);
+        el("checkBtn").disabled = false;
+        el("checkBtn").textContent = "Check My English & Reply";
+        el("stageStateText").textContent = "Ready to listen";
+        setAiBadge(usedLiveAi ? "live" : "local");
       }
 
       state.lastScore = res.score;
@@ -789,7 +910,7 @@
       const w = el("rescueInput").value.trim().toLowerCase();
       const hit = RESCUE_DICT[w];
       el("rescueOut").innerHTML = hit
-        ? `<b>${w}</b> → <b>${hit.en}</b><br/>Try saying: "${hit.s}"`
+        ? `<b>${escHtml(w)}</b> → <b>${escHtml(hit.en)}</b><br/>Try saying: "${escHtml(hit.s)}"`
         : "Try words like <b>aatmvishwas</b>, <b>samasya</b>, <b>madad</b>, <b>tayari</b>, or <b>anubhav</b>.";
     });
 
@@ -812,7 +933,7 @@
       el("sessionCountPill").textContent = `${state.history.length} rounds`;
       const list = el("mistakesList");
       if (!state.mistakes.length) return;
-      list.innerHTML = state.mistakes.map((m) => `<div class="mistake-item">• ${m}</div>`).join("");
+      list.innerHTML = state.mistakes.map((m) => `<div class="mistake-item">• ${escHtml(m)}</div>`).join("");
     }
 
     // -------- Downloadable 1080x1350 Score Card --------
