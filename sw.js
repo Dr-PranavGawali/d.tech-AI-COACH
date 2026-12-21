@@ -1,4 +1,4 @@
-const CACHE_VERSION = "dtech-ai-coach-v1";
+const CACHE_VERSION = "dtech-ai-coach-v2";
 const APP_FILES = [
   "./",
   "./index.html",
