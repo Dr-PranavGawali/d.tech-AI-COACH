@@ -197,4 +197,2301 @@
       align-items: center; justify-content: space-between; font-size: 0.77rem;
     }
     .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
-    .eq span { width: 3px; height: 4px; background: #7DD3FC; border-radius:
+    .eq span { width: 3px; height: 4px; background: #7DD3FC; border-radius: 3px; transition: height 0.15s ease; }
+    .stage.speaking .eq span:nth-child(1) { animation: bar 0.5s infinite alternate; }
+    .stage.speaking .eq span:nth-child(2) { animation: bar 0.38s 0.1s infinite alternate; }
+    .stage.speaking .eq span:nth-child(3) { animation: bar 0.55s 0.05s infinite alternate; }
+    .stage.speaking .eq span:nth-child(4) { animation: bar 0.42s 0.15s infinite alternate; }
+    .stage.listening .eq span { background: #6EE7B7; animation: bar 0.6s infinite alternate; }
+
+    @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.016); } }
+    @keyframes speakMotion { 0% { transform: scale(1.02) translateY(0); } 100% { transform: scale(1.038) translateY(-2px); } }
+    @keyframes pulseRing { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes bar { 0% { height: 4px; } 100% { height: 14px; } }
+
+    .voice-controls { display: grid; gap: 8px; margin-top: 10px; }
+    .ctl-row { display: flex; gap: 8px; align-items: center; }
+    .ctl-label { font-size: 0.75rem; font-weight: 700; color: var(--navy); min-width: 46px; }
+
+    /* Practice Panel */
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+    .chip {
+      background: var(--ice); color: var(--navy); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 700;
+    }
+    .chip.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+    .topic-box {
+      background: var(--ice); border: 1px solid var(--border); border-left: 4px solid var(--sky);
+      border-radius: 12px; padding: 12px; margin-bottom: 11px;
+    }
+    .topic-label { font-size: 0.69rem; font-weight: 800; color: var(--sky-dark); text-transform: uppercase; letter-spacing: 0.5px; }
+    .topic-text { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-top: 3px; }
+    .challenge-card {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff;
+      border-radius: 14px; padding: 12px 14px; margin-top: 12px;
+    }
+    .challenge-card h4 { font-size: 0.7rem; color: #7DD3FC; text-transform: uppercase; letter-spacing: 0.6px; }
+    .challenge-text { font-size: 0.9rem; font-weight: 700; margin: 4px 0 8px; }
+    .wave-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff;
+      padding: 9px 15px; border-radius: 999px; font-weight: 700;
+    }
+    .wave-btn.active { background: linear-gradient(135deg, var(--ok), #0B8043); }
+    .wave-orb {
+      width: 10px; height: 10px; border-radius: 50%; background: #7DD3FC;
+      box-shadow: 0 0 0 4px rgba(125,211,252,0.28);
+    }
+    .wave-btn.active .wave-orb { background: #fff; animation: pulseRing 0.9s infinite; }
+
+    /* Feedback Boxes */
+    .fb-grid { display: grid; gap: 10px; margin-top: 12px; }
+    .fb-box {
+      background: var(--ice); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .fb-box h4 { font-size: 0.74rem; text-transform: uppercase; color: var(--sky-dark); letter-spacing: 0.4px; margin-bottom: 4px; }
+    .fb-main { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .fb-note { font-size: 0.84rem; color: var(--text); margin-top: 4px; }
+    .score-big { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
+    .mistake-item {
+      padding: 8px 10px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.82rem; margin-top: 6px;
+    }
+
+    /* Section Headers */
+    .section-head { margin-bottom: 12px; }
+    .section-head h2 { color: var(--navy); font-size: 1.18rem; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+
+    /* Do's & Don'ts Cards */
+    .dd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .dd-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; box-shadow: 0 4px 14px rgba(11, 37, 69, 0.05); display: flex; flex-direction: column; gap: 8px;
+    }
+    .dd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .dd-split { grid-template-columns: 1fr; } }
+    .dd-dont {
+      background: var(--err-bg); border: 1px solid var(--err-bd); border-radius: 10px; padding: 9px; font-size: 0.82rem;
+    }
+    .dd-do {
+      background: var(--ok-bg); border: 1px solid var(--ok-bd); border-radius: 10px; padding: 9px; font-size: 0.82rem;
+    }
+    .dd-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+    .dd-dont .dd-tag { color: var(--err); }
+    .dd-do .dd-tag { color: var(--ok); }
+    .yt-slot { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
+    .yt-slot iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Motivation Tab */
+    .quote-hero {
+      background: linear-gradient(135deg, #0B2545 0%, #14365D 65%, #0284C7 100%);
+      color: #fff; border-radius: 18px; padding: 22px 18px; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(11, 37, 69, 0.18);
+    }
+    .quote-hero-text { font-size: 1.18rem; font-weight: 800; line-height: 1.45; margin: 12px 0 10px; }
+    .quote-hero-tip { font-size: 0.85rem; color: #BAE6FD; margin-bottom: 14px; }
+    .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+    .quote-item {
+      background: var(--ice); border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+
+    /* Score Card Page */
+    .score-layout { display: grid; grid-template-columns: 1fr 340px; gap: 14px; align-items: start; }
+    @media (max-width: 860px) { .score-layout { grid-template-columns: 1fr; } }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0 14px; }
+    @media (min-width: 560px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      background: var(--ice); border: 1px solid var(--border); border-radius: 13px; padding: 11px; text-align: center;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-track { height: 10px; background: var(--ice-2); border-radius: 999px; overflow: hidden; margin-top: 4px; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--navy)); border-radius: 999px; transition: width 0.35s ease; }
+    .canvas-preview {
+      width: 100%; max-width: 340px; height: auto; border-radius: 14px;
+      border: 2px solid var(--border); box-shadow: var(--shadow); display: block; margin: 0 auto;
+    }
+
+    /* Settings Sub-tabs & Study Cards */
+    .subtab-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .settings-grid { grid-template-columns: 1fr; } }
+    .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 9px; margin-top: 10px; }
+    .word-card {
+      background: var(--ice); border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+    }
+    .word-card b { color: var(--navy); font-size: 0.94rem; }
+    .grammar-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 10px;
+      border-bottom: 1px solid var(--border); font-size: 0.82rem;
+    }
+    .grammar-row:last-child { border-bottom: none; }
+    .history-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 8px 10px;
+      background: var(--ice); border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; margin-top: 6px;
+    }
+    .goal-bar { height: 10px; background: var(--ice-2); border-radius: 999px; overflow: hidden; margin-top: 6px; border: 1px solid var(--border); }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, var(--ok), #34D399); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(11,37,69,0.52); z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
+      padding: 20px; box-shadow: 0 20px 50px rgba(11,37,69,0.28); max-height: 90vh; overflow: auto;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; z-index: 70;
+      box-shadow: 0 10px 24px rgba(11,37,69,0.28); max-width: 92vw; text-align: center;
+    }
+    .footer {
+      text-align: center; font-size: 0.73rem; color: var(--muted); padding: 16px 0 8px;
+    }
+
+    /* Official TECH POINT circular logo crop */
+    .tp-logo {
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+    .tp-logo-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+    }
+    .tp-logo img {
+      position: absolute;
+      width: 225%;
+      height: auto;
+      max-width: none;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -35.5%);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Compact Top Header (Welcome Banner moved to Settings → About & Student) -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="tp-logo">
+          <img src="logo.jpg" alt="TECH POINT Logo" />
+        </div>
+        <div>
+          <div class="brand-title">D.Tech AI Coach</div>
+          <div class="brand-sub">TECH POINT • IT / ERP Training</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="aiStatus" class="pill">AI: Auto</span>
+        <span id="audioStatus" class="pill">Voice: Ready</span>
+        <button class="btn-soft btn-sm" id="openCardBtn">Score Card</button>
+        <button class="btn-ghost btn-sm" id="openSettingsBtn">Settings</button>
+      </div>
+    </header>
+
+    <!-- ENTRY SCREEN -->
+    <section id="entryScreen" class="card entry">
+      <div class="tp-logo tp-logo-lg">
+        <img src="logo.jpg" alt="TECH POINT Logo" />
+      </div>
+      <h1>Speak English With Confidence</h1>
+      <p>Practice simple everyday Indian English with <b>Coach Aryan</b>. No login needed.</p>
+      <div class="field">
+        <label for="studentName">Your Name</label>
+        <input id="studentName" type="text" placeholder="e.g. Rohan Patil" />
+      </div>
+      <div class="field">
+        <label for="studentBatch">Your Batch / Class</label>
+        <input id="studentBatch" type="text" placeholder="e.g. ERP Morning Batch" />
+      </div>
+      <div class="entry-actions">
+        <button class="btn-primary" id="startBtn">Enter Practice Studio</button>
+        <button class="btn-soft" id="demoBtn">Try Demo Now</button>
+      </div>
+      <div class="credit-badge">D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali</div>
+    </section>
+
+    <!-- MAIN APP SHELL -->
+    <main id="appShell" class="hidden">
+      <!-- Sticky 5-Tab Bar (above Netlify bottom-right badge clearance) -->
+      <div class="nav-wrap">
+        <nav class="app-nav" aria-label="Primary Navigation">
+          <button class="nav-tab active" data-tab="coach">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            Coach
+          </button>
+          <button class="nav-tab" data-tab="dosdonts">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Do/Don't
+          </button>
+          <button class="nav-tab" data-tab="motivation">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Motivate
+          </button>
+          <button class="nav-tab" data-tab="scorecard">
+            <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Score
+          </button>
+          <button class="nav-tab" data-tab="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+            Settings
+          </button>
+        </nav>
+      </div>
+
+      <!-- ================= TAB 1: COACH ================= -->
+      <section id="tab-coach" class="tab-view">
+        <div class="grid">
+          <!-- LEFT: Coach Stage -->
+          <aside class="card">
+            <div class="coach-tabs">
+              <button class="coach-tab active" data-coach="aryan">Coach Aryan</button>
+              <button class="coach-tab" data-coach="meera" disabled title="Coming soon">
+                Coach Meera <span class="soon-tag">Soon</span>
+              </button>
+            </div>
+
+            <div class="stage" id="coachStage">
+              <div class="stage-ring"></div>
+              <img id="coachImg" class="coach-img" src="aryan.png" alt="Coach Aryan" />
+              <!-- Hidden video hooks ready for Cloudflare Pages MP4 loops -->
+              <video id="coachIdleVideo" class="coach-video hidden" muted loop playsinline preload="metadata"></video>
+              <video id="coachTalkVideo" class="coach-video hidden" muted loop playsinline preload="metadata"></video>
+              <button id="tapPlayVideoBtn" class="play-fallback-btn hidden">▶ Play Video</button>
+              <div id="coachFallback" class="coach-fallback hidden">
+                <div class="initials" id="coachInitials">CA</div>
+                <div style="font-weight:700" id="fallbackLabel">Coach Aryan</div>
+                <div style="font-size:0.74rem;color:var(--muted)">Upload aryan.png to repo</div>
+              </div>
+              <div class="stage-status">
+                <span id="stageStateText">Ready to listen</span>
+                <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+            </div>
+
+            <div class="voice-controls">
+              <div class="row">
+                <button class="btn-primary btn-sm" style="flex:1" id="testVoiceBtn">▶ Test Coach Voice</button>
+                <button class="btn-soft btn-sm" id="stopVoiceBtn">Stop</button>
+              </div>
+              <div class="ctl-row">
+                <label class="ctl-label" for="speedSelect">Speed</label>
+                <select id="speedSelect" style="flex:1;padding:6px 10px">
+                  <option value="0.75">Slow (0.75x) — Best for learning</option>
+                  <option value="0.86" selected>Clear (0.86x) — Recommended</option>
+                  <option value="1">Normal (1.0x)</option>
+                </select>
+              </div>
+              <div class="ctl-row">
+                <label class="ctl-label" for="langHelpSelect">Help</label>
+                <select id="langHelpSelect" style="flex:1;padding:6px 10px">
+                  <option value="hinglish" selected>Hinglish (Easy Hindi + English)</option>
+                  <option value="marathi">Marathi Explanation</option>
+                  <option value="english">Simple English</option>
+                </select>
+              </div>
+              <div class="row">
+                <span class="pill" id="greetingUser">Student</span>
+                <span class="pill">Streak: <b id="streakCount">0</b>d</span>
+                <span class="pill">Goal: <b id="miniGoalText">0s</b>/2m</span>
+                <span class="pill">Fillers: <b id="fillerCount">0</b></span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: Practice Workspace -->
+          <section class="card">
+            <div class="chip-row" id="modePills">
+              <button class="chip active" data-mode="Self Intro">Self Intro</button>
+              <button class="chip" data-mode="Interview">Job Interview</button>
+              <button class="chip" data-mode="Viva">College Viva</button>
+              <button class="chip" data-mode="Office Call">Office Talk</button>
+              <button class="chip" data-mode="Stage">Stage Speaking</button>
+            </div>
+
+            <div class="topic-box">
+              <div class="topic-label">Today's Practice Prompt</div>
+              <div class="topic-text" id="topicPrompt">Introduce yourself in 3 simple sentences for an interview.</div>
+              <div class="row" style="margin-top:8px">
+                <button class="btn-soft btn-xs" id="sample1Btn">1. Self Intro</button>
+                <button class="btn-soft btn-xs" id="sample2Btn">2. Past Event</button>
+                <button class="btn-soft btn-xs" id="sample3Btn">3. Asking Help</button>
+              </div>
+            </div>
+
+            <div class="row" style="margin-bottom:8px">
+              <button class="wave-btn" id="listenBtn">
+                <span class="wave-orb"></span>
+                <span id="listenLabel">Tap to Speak</span>
+              </button>
+              <select id="speechLangSelect" style="width:auto;padding:7px 10px;font-size:0.78rem" aria-label="Speech recognition language">
+                <option value="en-IN" selected>EN (India)</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="mr-IN">Marathi</option>
+              </select>
+              <button class="btn-soft btn-sm" id="clearInputBtn">Clear</button>
+              <button class="btn-ghost btn-sm" id="toggleRescueBtn">Adaklas Tar?</button>
+            </div>
+
+            <!-- Adaklas Tar Rescue Bar -->
+            <div id="rescueBar" class="fb-box hidden" style="margin-bottom:10px;background:var(--ice-2)">
+              <h4>Adaklas Tar? — Stuck on a Marathi or Hindi word?</h4>
+              <div class="row" style="margin-top:6px">
+                <input id="rescueInput" type="text" placeholder="e.g. aatmvishwas, samasya, madad, tayari, yash" style="flex:1" />
+                <button class="btn-navy btn-sm" id="rescueBtn">Get English Word</button>
+              </div>
+              <div id="rescueOut" class="fb-note"></div>
+            </div>
+
+            <textarea id="answerInput" rows="3" placeholder="Speak or type your answer here in simple English (or Hindi/Marathi)..."></textarea>
+            <div class="between" style="margin-top:8px">
+              <button class="btn-primary" id="checkBtn">Check My English & Reply</button>
+              <div class="row">
+                <button class="btn-soft btn-sm" id="toneToggleBtn">Style: Polite</button>
+                <button class="btn-soft btn-sm" id="simplerBtn">Make Simpler</button>
+              </div>
+            </div>
+
+            <!-- Feedback Output -->
+            <div id="feedbackArea" class="fb-grid hidden">
+              <div class="fb-box between">
+                <div>
+                  <h4>Coach Score</h4>
+                  <div class="score-big"><span id="scoreVal">82</span>/100</div>
+                  <div class="row" style="margin-top:4px" id="subScoreMiniPills"></div>
+                </div>
+                <div class="row">
+                  <button class="btn-primary btn-sm" id="hearCoachBtn">▶ Hear Coach</button>
+                  <button class="btn-soft btn-sm" id="jumpScoreBtn">View Score Card</button>
+                </div>
+              </div>
+
+              <div class="fb-box">
+                <h4>Better Simple Sentence</h4>
+                <div class="fb-main" id="betterText"></div>
+                <div class="fb-note" id="explainText"></div>
+              </div>
+
+              <div class="fb-box">
+                <h4>Hard Word → Easy Word</h4>
+                <div class="fb-note" id="swapText">Use simple words so everyone understands you clearly.</div>
+              </div>
+
+              <div class="fb-box">
+                <h4>Coach Follow-Up Question</h4>
+                <div class="fb-main" id="followUpText"></div>
+              </div>
+            </div>
+
+            <!-- Daily 30-Sec Challenge Card -->
+            <div class="challenge-card">
+              <div class="between">
+                <h4>Daily 30-Sec Challenge</h4>
+                <span class="pill pill-sky" id="challengeTimerPill">30s ready</span>
+              </div>
+              <div class="challenge-text" id="challengePromptText">Speak for 30 seconds about why you chose IT / ERP training.</div>
+              <div class="row">
+                <button class="btn-primary btn-sm" id="startChallengeBtn">▶ Start 30s Timer</button>
+                <button class="btn-soft btn-sm" id="nextChallengeBtn">Next Topic</button>
+                <button class="btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35)" id="useChallengeBtn">Use in Box</button>
+              </div>
+            </div>
+
+            <!-- My Mistakes Notebook -->
+            <div class="fb-box" style="margin-top:12px">
+              <div class="between">
+                <h4 style="margin:0">My Mistakes Notebook (Saved on Phone)</h4>
+                <div class="row">
+                  <span class="pill" id="sessionCountPill">0 rounds</span>
+                  <button class="btn-ghost btn-xs" id="clearMistakesBtn">Clear</button>
+                </div>
+              </div>
+              <div id="mistakesList" class="fb-note">Your common slip-ups will appear here so you can revise them in 2 minutes.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: DO'S & DON'TS ================= -->
+      <section id="tab-dosdonts" class="tab-view hidden">
+        <div class="card">
+          <div class="section-head between">
+            <div>
+              <h2>Communication Do's & Don'ts</h2>
+              <p>Quick interview and everyday speaking fixes. Tap <b>Hear DO</b> to copy Coach Aryan's tone.</p>
+            </div>
+            <span class="pill pill-navy" id="ddCountPill">15 cards</span>
+          </div>
+
+          <div class="chip-row" id="ddFilterRow">
+            <button class="chip active" data-cat="All">All</button>
+            <button class="chip" data-cat="Self Intro">Self Intro</button>
+            <button class="chip" data-cat="Eye Contact">Eye Contact</button>
+            <button class="chip" data-cat="Posture">Posture</button>
+            <button class="chip" data-cat="Filler Words">Filler Words</button>
+            <button class="chip" data-cat="IT Interview">IT Interview</button>
+          </div>
+
+          <!-- Optional YouTube Unlisted Demo Slot (auto-shows when IDs added to COACH_MEDIA) -->
+          <div id="ddVideoWrap" class="fb-box hidden" style="margin-bottom:12px">
+            <h4>Coach Aryan Video Demo — Self Intro (DO vs DON'T)</h4>
+            <div class="dd-split" style="margin-top:6px" id="ddVideoGrid"></div>
+          </div>
+
+          <!-- AI Generate More Box -->
+          <div class="fb-box" style="margin-bottom:14px;background:var(--ice-2)">
+            <h4>Ask AI for More Do's & Don'ts</h4>
+            <div class="row" style="margin-top:6px">
+              <input id="ddTopicInput" type="text" placeholder="e.g. HR salary question, Zoom call, talking to manager..." style="flex:1;min-width:190px" />
+              <select id="ddCatSelect" style="width:auto">
+                <option value="IT Interview">IT Interview</option>
+                <option value="Self Intro">Self Intro</option>
+                <option value="Eye Contact">Eye Contact</option>
+                <option value="Posture">Posture</option>
+                <option value="Filler Words">Filler Words</option>
+              </select>
+              <button class="btn-primary btn-sm" id="genDdBtn">Generate (AI)</button>
+            </div>
+          </div>
+
+          <div id="ddGrid" class="dd-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: MOTIVATION ================= -->
+      <section id="tab-motivation" class="tab-view hidden">
+        <div class="card">
+          <div class="section-head between">
+            <div>
+              <h2>Daily Motivation & Confidence</h2>
+              <p>Fresh AI-powered boosts for interviews, stage fear, and daily English practice.</p>
+            </div>
+            <button class="btn-soft btn-sm" id="toggleFavViewBtn">Saved (<span id="favCountTop">0</span>)</button>
+          </div>
+
+          <div class="chip-row" id="motCatRow">
+            <button class="chip active" data-mcat="Daily Spark">Daily Spark</button>
+            <button class="chip" data-mcat="Interview Fear">Interview Fear</button>
+            <button class="chip" data-mcat="Confidence Boost">Confidence Boost</button>
+            <button class="chip" data-mcat="Success Mindset">Success Mindset</button>
+            <button class="chip" data-mcat="Never Give Up">Never Give Up</button>
+            <button class="chip" data-mcat="Student Stories">Student Stories</button>
+          </div>
+
+          <div class="row" style="margin-bottom:12px">
+            <label style="font-size:0.78rem;font-weight:700;color:var(--navy)" for="motLangSelect">Language:</label>
+            <select id="motLangSelect" style="width:auto;padding:6px 10px">
+              <option value="english" selected>English</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="marathi">Marathi</option>
+            </select>
+            <button class="btn-primary btn-sm" id="genMotBtn">✦ Generate New (AI)</button>
+            <button class="btn-soft btn-sm" id="nextOfflineMotBtn">Next Quick Quote</button>
+          </div>
+
+          <!-- Featured Quote Hero Card -->
+          <div class="quote-hero">
+            <div class="between">
+              <span class="pill pill-sky" id="heroCatPill">Daily Spark</span>
+              <span class="pill" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3)" id="heroSourcePill">Offline Pack</span>
+            </div>
+            <div class="quote-hero-text" id="heroQuoteText">"Two minutes of honest speaking every day beats two hours of silent worrying."</div>
+            <div class="quote-hero-tip" id="heroQuoteTip">Action today: Read one Self Intro line aloud looking at the mirror.</div>
+            <div class="row">
+              <button class="btn-soft btn-sm" id="heroListenBtn">▶ Listen</button>
+              <button class="btn-soft btn-sm" id="heroSaveBtn">♡ Save Favorite</button>
+              <button class="btn-soft btn-sm" id="heroCopyBtn">Copy</button>
+              <button class="btn-wa btn-sm" id="heroWaBtn">WhatsApp Share</button>
+            </div>
+          </div>
+
+          <!-- Instant Coach Pep Talk -->
+          <div class="fb-box" style="margin-bottom:14px;background:var(--ice-2)">
+            <h4>Need an Instant Pep Talk?</h4>
+            <div class="row" style="margin-top:6px">
+              <input id="pepInput" type="text" placeholder="e.g. Nervous before my first IT interview tomorrow..." style="flex:1;min-width:190px" />
+              <button class="btn-navy btn-sm" id="pepBtn">Boost Me</button>
+            </div>
+            <div id="pepOut" class="fb-note"></div>
+          </div>
+
+          <div class="between">
+            <h3 style="font-size:0.96rem;color:var(--navy)" id="motListTitle">Quick Offline Pack (25 Quotes)</h3>
+            <span class="pill" id="motPackCount">25 quotes</span>
+          </div>
+          <div id="motGrid" class="quote-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: SCORE CARD PAGE ================= -->
+      <section id="tab-scorecard" class="tab-view hidden">
+        <div class="card">
+          <div class="section-head between">
+            <div>
+              <h2>Your Score Card & Progress</h2>
+              <p>Review your skills and streak here, then download or share when ready.</p>
+            </div>
+            <span class="pill pill-navy" id="scLevelBadge">Starter</span>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="scOverall">80</div>
+              <div class="stat-lbl">Latest Score</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="scStreak">0d</div>
+              <div class="stat-lbl">Current Streak</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="scBestStreak">0d</div>
+              <div class="stat-lbl">Best Streak</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="scSessions">0</div>
+              <div class="stat-lbl">Total Rounds</div>
+            </div>
+          </div>
+
+          <div class="score-layout">
+            <div>
+              <div class="fb-box" style="margin-bottom:12px">
+                <h4 style="margin-bottom:10px">Skill Breakdown</h4>
+                <div class="bar-row">
+                  <div class="between"><span style="font-size:0.84rem;font-weight:700">Fluency</span><b id="valFluency">78%</b></div>
+                  <div class="bar-track"><div class="bar-fill" id="barFluency" style="width:78%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="between"><span style="font-size:0.84rem;font-weight:700">Grammar</span><b id="valGrammar">76%</b></div>
+                  <div class="bar-track"><div class="bar-fill" id="barGrammar" style="width:76%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="between"><span style="font-size:0.84rem;font-weight:700">Confidence</span><b id="valConfidence">80%</b></div>
+                  <div class="bar-track"><div class="bar-fill" id="barConfidence" style="width:80%"></div></div>
+                </div>
+                <div class="bar-row" style="margin-bottom:0">
+                  <div class="between"><span style="font-size:0.84rem;font-weight:700">Vocabulary</span><b id="valVocab">75%</b></div>
+                  <div class="bar-track"><div class="bar-fill" id="barVocab" style="width:75%"></div></div>
+                </div>
+              </div>
+
+              <div class="fb-box" style="margin-bottom:12px">
+                <h4>Today's 2-Minute Goal</h4>
+                <div class="between" style="margin-top:4px">
+                  <span style="font-size:0.85rem;font-weight:700" id="scGoalLabel">0s / 120s completed</span>
+                  <span class="pill" id="scAvgPill">Avg: 0</span>
+                </div>
+                <div class="goal-bar"><div class="goal-fill" id="scGoalFill" style="width:0%"></div></div>
+              </div>
+
+              <div class="row">
+                <button class="btn-primary" id="downloadCardBtn">⬇ Download PNG</button>
+                <button class="btn-wa" id="shareCardWaBtn">Share on WhatsApp</button>
+                <button class="btn-soft" id="copyCardTextBtn">Copy Text</button>
+                <button class="btn-ghost" id="scPracticeBtn">Practice Again</button>
+              </div>
+              <div class="fb-note" style="margin-top:8px;color:var(--muted)">
+                Downloads a high-resolution 1080×1350 D.Tech Point card suitable for WhatsApp Status or Instagram.
+              </div>
+            </div>
+
+            <div>
+              <canvas id="scoreCanvas" width="1080" height="1350" class="canvas-preview"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: SETTINGS & ABOUT STUDENT ================= -->
+      <section id="tab-settings" class="tab-view hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2>Settings, About & Study Tools</h2>
+            <p>Manage your student profile, view D.Tech Point app details, study IT words, and check history.</p>
+          </div>
+
+          <div class="subtab-row" id="settingsSubTabs">
+            <button class="chip active" data-sub="about">About & Student</button>
+            <button class="chip" data-sub="tools">Study Tools</button>
+            <button class="chip" data-sub="saved">Saved & History</button>
+            <button class="chip" data-sub="ai">AI & Voice</button>
+          </div>
+
+          <!-- Sub-tab 1: About & Student (formerly top banner) -->
+          <div id="sub-about" class="settings-sub">
+            <div class="settings-grid">
+              <div class="fb-box">
+                <h4>Student Profile</h4>
+                <div class="field" style="margin-top:8px">
+                  <label for="profileNameInput">Student Name</label>
+                  <input id="profileNameInput" type="text" placeholder="Your name" />
+                </div>
+                <div class="field">
+                  <label for="profileBatchInput">Batch / Course</label>
+                  <input id="profileBatchInput" type="text" placeholder="e.g. ERP Morning Batch" />
+                </div>
+                <button class="btn-primary btn-sm" id="saveProfileBtn">Save Profile</button>
+              </div>
+
+              <div class="fb-box">
+                <h4>Daily Goal & Streak</h4>
+                <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin:8px 0">
+                  <div class="stat-box" style="padding:8px">
+                    <div class="stat-num" style="font-size:1.2rem" id="stStreak">0d</div>
+                    <div class="stat-lbl">Streak</div>
+                  </div>
+                  <div class="stat-box" style="padding:8px">
+                    <div class="stat-num" style="font-size:1.2rem" id="stBest">0d</div>
+                    <div class="stat-lbl">Best</div>
+                  </div>
+                  <div class="stat-box" style="padding:8px">
+                    <div class="stat-num" style="font-size:1.2rem" id="stRounds">0</div>
+                    <div class="stat-lbl">Rounds</div>
+                  </div>
+                </div>
+                <div class="between" style="font-size:0.8rem">
+                  <span>Daily 2-min goal</span>
+                  <b id="stGoalText">0s / 120s</b>
+                </div>
+                <div class="goal-bar"><div class="goal-fill" id="stGoalFill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <!-- Moved Top Welcome Notice + App Info Card -->
+            <div class="fb-box" style="margin-top:12px;background:linear-gradient(135deg, var(--navy), var(--navy-2));color:#fff;border:none">
+              <div class="between">
+                <div class="row">
+                  <div class="tp-logo">
+                    <img src="logo.jpg" alt="TECH POINT Logo" />
+                  </div>
+                  <div>
+                    <div style="font-weight:800;font-size:1rem">About D.Tech Point AI Coach</div>
+                    <div style="font-size:0.74rem;color:#7DD3FC;font-weight:700;letter-spacing:0.5px">TECH POINT • IT / ERP TRAINING</div>
+                  </div>
+                </div>
+                <span class="pill pill-sky" id="aboutVersionTag">v1.1.0</span>
+              </div>
+              <p style="margin-top:12px;font-size:0.94rem;font-weight:700" id="aboutNoticeText">Welcome to D.Tech Point! Practice 2 minutes daily.</p>
+              <div class="between" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.18)">
+                <div>
+                  <span style="font-size:0.76rem;color:#BAE6FD">App Status: </span>
+                  <b style="font-size:0.8rem" id="pwaStatusText">Browser Mode</b>
+                </div>
+                <div class="row">
+                  <button class="btn-primary btn-sm hidden" id="installAppBtn">Install App</button>
+                  <button class="btn-danger btn-sm" id="openResetModalBtn">Reset Progress</button>
+                </div>
+              </div>
+              <div style="font-size:0.73rem;color:#CBD5E1;margin-top:10px">
+                D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: Study Tools -->
+          <div id="sub-tools" class="settings-sub hidden">
+            <div class="fb-box" style="margin-bottom:12px">
+              <div class="between">
+                <div>
+                  <h4 style="margin:0">Daily IT / Office Words</h4>
+                  <div class="fb-note" style="margin-top:2px">Simple workplace words with Marathi/Hindi hints.</div>
+                </div>
+                <button class="btn-primary btn-sm" id="genWordsBtn">✦ Generate 5 Words (AI)</button>
+              </div>
+              <div id="wordsGrid" class="word-grid"></div>
+            </div>
+
+            <div class="fb-box">
+              <h4 style="margin-bottom:6px">Common Grammar Fixes Cheat Sheet</h4>
+              <div id="grammarList"></div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 3: Saved & History -->
+          <div id="sub-saved" class="settings-sub hidden">
+            <div class="fb-box" style="margin-bottom:12px">
+              <div class="between">
+                <h4 style="margin:0">Saved Motivation Quotes</h4>
+                <span class="pill" id="savedFavCount">0 saved</span>
+              </div>
+              <div id="savedFavList" class="fb-note">Tap "Save Favorite" on any quote in the Motivation tab to keep it here.</div>
+            </div>
+
+            <div class="fb-box">
+              <div class="between">
+                <h4 style="margin:0">Recent Practice History</h4>
+                <span class="pill" id="histCountPill">0 rounds</span>
+              </div>
+              <div id="historyList" class="fb-note">Complete your first practice round to see your history log.</div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 4: AI & Voice Settings -->
+          <div id="sub-ai" class="settings-sub hidden">
+            <div class="fb-box">
+              <h4>Voice & Help Defaults</h4>
+              <div class="settings-grid" style="margin-top:8px">
+                <div class="field">
+                  <label for="stSpeedSelect">Default Coach Speed</label>
+                  <select id="stSpeedSelect">
+                    <option value="0.75">Slow (0.75x) — Best for learning</option>
+                    <option value="0.86">Clear (0.86x) — Recommended</option>
+                    <option value="1">Normal (1.0x)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stLangSelect">Default Explanation Language</label>
+                  <select id="stLangSelect">
+                    <option value="hinglish">Hinglish (Easy Hindi + English)</option>
+                    <option value="marathi">Marathi Explanation</option>
+                    <option value="english">Simple English</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="fb-box" style="margin-top:12px">
+              <div class="between">
+                <h4 style="margin:0">Gemini AI Connection</h4>
+                <span class="pill" id="aiSettingsBadge">Default: /api/gemini</span>
+              </div>
+              <p class="fb-note" style="margin-bottom:10px">
+                Live Gemini AI runs automatically through <b>/api/gemini</b> on Netlify — leave both boxes blank for normal student use. Only fill these for personal testing.
+              </p>
+              <div class="field">
+                <label for="proxyInput">Backend Proxy URL (optional override)</label>
+                <input id="proxyInput" type="text" placeholder="/api/gemini (default — automatic)" />
+              </div>
+              <div class="field">
+                <label for="apiKeyInput">Personal Test Gemini API Key (local only)</label>
+                <input id="apiKeyInput" type="password" placeholder="Optional — leave blank to use Netlify proxy" />
+              </div>
+              <button class="btn-primary btn-sm" id="saveAiSettingsBtn">Save AI & Voice Settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali
+    </footer>
+  </div>
+
+  <!-- 2-Step Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 style="color:var(--err);margin-bottom:8px">Reset Local Progress?</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px">
+        This will erase your saved streaks, practice history, mistakes notebook, and favorite quotes from this phone. Your student name stays unless you change it.
+      </p>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn-ghost btn-sm" id="cancelResetBtn">Cancel</button>
+        <button class="btn-danger btn-sm" id="confirmResetBtn">Yes, Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    // -------- Easy Video/Media Config (Paste URLs later when ready) --------
+    const COACH_MEDIA = {
+      aryan: {
+        poster: "aryan.png",
+        idleVideo: "",   // e.g. "https://your-project.pages.dev/aryan-idle.mp4"
+        talkVideo: ""    // e.g. "https://your-project.pages.dev/aryan-talk.mp4"
+      },
+      meera: {
+        poster: "meera.png",
+        idleVideo: "",
+        talkVideo: ""
+      },
+      demoVideos: {
+        aryanDoIntroId: "",    // e.g. YouTube Unlisted Video ID for DO Self Intro
+        aryanDontIntroId: ""   // e.g. YouTube Unlisted Video ID for DON'T Self Intro
+      }
+    };
+
+    const DEFAULT_PROXY_PATH = "/api/gemini";
+    const APP_VERSION = "1.1.0";
+    const DAILY_GOAL_SEC = 120;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function loadJSON(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    // -------- State --------
+    const savedGoalObj = loadJSON("dt_goal", { date: getTodayKey(), seconds: 0 });
+    const state = {
+      name: localStorage.getItem("dt_name") || "",
+      batch: localStorage.getItem("dt_batch") || "TECH POINT",
+      coach: "aryan",
+      tab: "coach",
+      mode: "Self Intro",
+      tone: "polite",
+      speed: localStorage.getItem("dt_coach_speed") || "0.86",
+      helpLang: localStorage.getItem("dt_help_lang") || "hinglish",
+      lastScore: 80,
+      lastSub: { fluency: 78, grammar: 76, confidence: 80, vocab: 75 },
+      lastBetter: "",
+      lastSimple: "",
+      lastCasual: "",
+      lastCoachSpeech: "",
+      history: loadJSON("dt_history", []),
+      mistakes: loadJSON("dt_mistakes", []),
+      streak: parseInt(localStorage.getItem("dt_streak") || "0", 10) || 0,
+      bestStreak: parseInt(localStorage.getItem("dt_best_streak") || "0", 10) || 0,
+      lastPracticeDate: localStorage.getItem("dt_last_practice_date") || "",
+      todaySeconds: savedGoalObj.date === getTodayKey() ? (savedGoalObj.seconds || 0) : 0,
+      favQuotes: loadJSON("dt_fav_quotes", []),
+      customDd: loadJSON("dt_custom_dosdonts", []),
+      customWords: loadJSON("dt_vocab_saved", []),
+      proxyUrl: localStorage.getItem("dt_proxy") || "",
+      apiKey: localStorage.getItem("dt_key") || "",
+      listening: false,
+      recognition: null,
+      listenStartMs: 0,
+      challengeTimer: null,
+      challengeIdx: 0,
+      motCat: "Daily Spark",
+      motIdx: 0,
+      showingFavsOnly: false,
+      currentQuote: null,
+      deferredInstallPrompt: null
+    };
+
+    // Hydrate latest score from existing history if present
+    if (state.history.length) {
+      const last = state.history[state.history.length - 1];
+      if (Number.isFinite(Number(last.score))) state.lastScore = Number(last.score);
+      if (last.fluency) {
+        state.lastSub = {
+          fluency: last.fluency,
+          grammar: last.grammar,
+          confidence: last.confidence,
+          vocab: last.vocab
+        };
+      } else {
+        state.lastSub = {
+          fluency: Math.max(40, state.lastScore - 2),
+          grammar: Math.max(40, state.lastScore - 4),
+          confidence: Math.min(98, state.lastScore + 2),
+          vocab: Math.max(40, state.lastScore - 3)
+        };
+      }
+    }
+
+    // -------- Static Content Packs (Offline Backup) --------
+    const PROMPTS = {
+      "Self Intro": "Introduce yourself in 3 simple sentences for an interview.",
+      "Interview": "Tell me about one project or skill you learned at TECH POINT.",
+      "Viva": "Explain in simple English what problem your project solves.",
+      "Office Call": "Politely tell your senior that you need 1 more day to finish a task.",
+      "Stage": "Speak for 30 seconds on why communication confidence matters."
+    };
+
+    const CHALLENGES = [
+      "Speak for 30 seconds about why you chose IT / ERP training.",
+      "Introduce yourself without saying 'myself' or 'actually'.",
+      "Describe your favorite project in 3 crisp sentences.",
+      "Explain one thing you learned yesterday in simple English.",
+      "Politely ask a manager for feedback on your work.",
+      "Talk for 30 seconds about your biggest strength and one example."
+    ];
+
+    const RESCUE_DICT = {
+      aatmvishwas: { en: "confidence", s: "I am speaking with more confidence now." },
+      vishwas: { en: "trust / belief", s: "I believe in my hard work." },
+      samasya: { en: "problem / issue", s: "I solved this problem with my team." },
+      madad: { en: "help / support", s: "Could you please help me with this step?" },
+      tayari: { en: "preparation", s: "I am doing daily preparation for interviews." },
+      "चूक": { en: "mistake", s: "I learned from my mistake and fixed it." },
+      chook: { en: "mistake", s: "I learned from my mistake and fixed it." },
+      mehnat: { en: "hard work", s: "With regular hard work, I can improve fast." },
+      anubhav: { en: "experience", s: "It was a very good learning experience." },
+      samjha: { en: "understood", s: "Yes, I understood the topic clearly." },
+      vel: { en: "time", s: "Thank you for giving me your time." },
+      kaam: { en: "work / task", s: "I will complete this work today." },
+      yash: { en: "success", s: "Small daily steps bring big success." },
+      sandhi: { en: "opportunity", s: "Thank you for this opportunity." },
+      pragati: { en: "progress", s: "I see steady progress in my speaking." },
+      kshamata: { en: "ability / skill", s: "I want to build my problem-solving ability." },
+      nirnay: { en: "decision", s: "We took a smart decision as a team." },
+      savay: { en: "habit", s: "Daily speaking is now my habit." },
+      mahatvapurna: { en: "important", s: "Clear communication is very important at work." },
+      uddeshya: { en: "goal / purpose", s: "My goal is to become a skilled IT professional." }
+    };
+
+    const DEFAULT_DOS_DONTS = [
+      { cat: "Self Intro", dont: "Myself Rahul, I am pass out from college.", do: "Good morning! My name is Rahul. I recently graduated.", tip: "Never start with 'Myself' or use 'pass out' (means fainting)." },
+      { cat: "Self Intro", dont: "I belong to Pune and I want any IT job.", do: "I am from Pune and I am looking for a role in IT/ERP support.", tip: "State the specific role so you sound focused." },
+      { cat: "Self Intro", dont: "Giving your full family story first.", do: "Share name, education/skill, one project, and career goal.", tip: "Keep your self intro crisp — 30 to 45 seconds." },
+      { cat: "Eye Contact", dont: "Looking down at your shoes or reading the wall.", do: "Look steadily toward the interviewer or camera lens.", tip: "Natural eye contact builds instant trust." },
+      { cat: "Eye Contact", dont: "Staring hard without blinking.", do: "Blink naturally and nod gently while listening.", tip: "Soft attention looks confident, not tense." },
+      { cat: "Eye Contact", dont: "Checking your phone screen during a video call.", do: "Look straight into the webcam when answering.", tip: "On Zoom/Meet, the lens is the listener's eyes." },
+      { cat: "Posture", dont: "Slouching shoulders or leaning heavily on the table.", do: "Sit upright with relaxed shoulders and steady hands.", tip: "Upright posture makes your voice sound clearer." },
+      { cat: "Posture", dont: "Fidgeting with your collar, pen, or ID card.", do: "Rest hands lightly or use calm open-palm gestures.", tip: "Keep gestures between waist and lower chest." },
+      { cat: "Posture", dont: "Crossing arms tightly across your chest.", do: "Keep your arms open and welcoming.", tip: "Open posture signals you are ready to collaborate." },
+      { cat: "Filler Words", dont: "Actually, basically, umm, like I did this project.", do: "Pause quietly for 1 second, then say the main point.", tip: "A short silent pause sounds smarter than 'umm'." },
+      { cat: "Filler Words", dont: "Ending every line with 'okay?' or 'you know?'.", do: "Finish your sentence clearly and stop with a calm smile.", tip: "Clear endings show confidence." },
+      { cat: "Filler Words", dont: "Rushing words because you feel nervous.", do: "Speak 10% slower so every word lands cleanly.", tip: "Slow + clear beats fast + unclear." },
+      { cat: "IT Interview", dont: "I didn't went to college yesterday due to issue.", do: "Yesterday I missed class because of a personal issue.", tip: "After 'didn't', always use base verb 'go'." },
+      { cat: "IT Interview", dont: "Please revert back with my interview feedback.", do: "Could you please share feedback on my interview?", tip: "'Revert back' repeats itself — use 'reply' or 'share'." },
+      { cat: "IT Interview", dont: "Saying 'I don't know' and staying silent.", do: "I haven't used that tool yet, but I am eager to learn it.", tip: "Show a learning mindset instead of stopping." }
+    ];
+
+    const OFFLINE_QUOTES = [
+      { cat: "Daily Spark", text: "Two minutes of honest speaking every day beats two hours of silent worrying.", tip: "Read one Self Intro line aloud right now." },
+      { cat: "Daily Spark", text: "Broken English spoken boldly improves faster than perfect English kept silent.", tip: "Focus on getting your message across today." },
+      { cat: "Daily Spark", text: "Your accent carries your identity. Clarity carries your message.", tip: "Slow down slightly and pronounce endings cleanly." },
+      { cat: "Daily Spark", text: "Small habits build big careers. Start with one sentence today.", tip: "Complete today's 2-minute goal before scrolling." },
+      { cat: "Interview Fear", text: "The interviewer is not looking for perfection — they want someone clear and willing to learn.", tip: "Smile on your greeting to calm your nerves." },
+      { cat: "Interview Fear", text: "Nervousness just means this opportunity matters to you. Breathe out and start simply.", tip: "Take one slow 4-second breath before answering." },
+      { cat: "Interview Fear", text: "You don't need fancy vocabulary to get hired. Simple, true answers win trust.", tip: "Replace hard words with everyday English." },
+      { cat: "Interview Fear", text: "A 1-second pause before answering makes you look thoughtful, never weak.", tip: "Pause, organize 2 points, then speak." },
+      { cat: "Confidence Boost", text: "Confidence grows after you try, not before you try.", tip: "Tap the Speak button once — start messy." },
+      { cat: "Confidence Boost", text: "Every fluent speaker once stumbled through their very first introduction.", tip: "Record yourself once and compare next week." },
+      { cat: "Confidence Boost", text: "Stand tall, relax your shoulders, and speak like you are helping a friend understand.", tip: "Straighten your back right now." },
+      { cat: "Confidence Boost", text: "You already know more English than you think — practice unlocks it.", tip: "Type one Marathi/Hindi word in Adaklas Tar if stuck." },
+      { cat: "Success Mindset", text: "Technical skills open the interview door; communication closes the offer.", tip: "Practice explaining your project to a non-IT friend." },
+      { cat: "Success Mindset", text: "Consistency beats talent when talent takes days off.", tip: "Protect your daily streak even on busy days." },
+      { cat: "Success Mindset", text: "Don't compare your Day 1 with someone else's Year 5.", tip: "Beat your own last Score Card by 2 points." },
+      { cat: "Success Mindset", text: "Feedback is free fuel. Every correction puts you ahead of yesterday.", tip: "Revise 2 lines from My Mistakes Notebook today." },
+      { cat: "Never Give Up", text: "A rejected interview is just a free rehearsal for your real offer.", tip: "Write down one question that felt hard and practice it." },
+      { cat: "Never Give Up", text: "Progress feels slow day by day, then suddenly everyone notices the change.", tip: "Trust the 30-day streak." },
+      { cat: "Never Give Up", text: "If you made a grammar mistake today, great — that means you actually spoke.", tip: "Mistakes are proof of effort." },
+      { cat: "Never Give Up", text: "Restarting your streak is not failing; quitting is.", tip: "Do one 30-second challenge right now." },
+      { cat: "Student Stories", text: "Many freshers from small towns lead global IT teams because they practiced speaking daily.", tip: "Your starting city never limits your growth." },
+      { cat: "Student Stories", text: "One student stopped apologizing for grammar and got selected on his very next HR round.", tip: "Replace 'Sorry, my English is bad' with a smile." },
+      { cat: "Student Stories", text: "Students who practice aloud for 5 minutes sound completely different in just 3 weeks.", tip: "Speak aloud — silent reading won't train your mouth." },
+      { cat: "Student Stories", text: "Practicing with your batchmates makes interviews feel like a normal conversation.", tip: "Share today's prompt on your batch WhatsApp group." },
+      { cat: "Student Stories", text: "The first mock viva feels scary; the tenth one feels easy. Keep showing up.", tip: "Try the College Viva mode for 1 round today." }
+    ];
+
+    const DEFAULT_WORDS = [
+      { word: "Clarify", meaning: "Make something easy to understand", example: "Could you please clarify this step?", hint: "Spasht karne (स्पष्ट करणे)" },
+      { word: "Deadline", meaning: "Final date/time to finish a task", example: "The project deadline is Friday evening.", hint: "Antim vel (अंतिम वेळ)" },
+      { word: "Collaborate", meaning: "Work together with a team", example: "I love to collaborate with my teammates.", hint: "Ekatra kaam karne (एकत्र काम करणे)" },
+      { word: "Follow up", meaning: "Check status politely again", example: "I am writing to follow up on my application.", hint: "Punha vicharna / pathpurava" },
+      { word: "Update", meaning: "Latest progress information", example: "Here is today's quick update on the task.", hint: "Navin mahiti (नवीन माहिती)" },
+      { word: "Prioritize", meaning: "Do the most important task first", example: "I prioritize urgent client bugs first.", hint: "Pradhanya dene (प्राधान्य देणे)" },
+      { word: "Feedback", meaning: "Helpful advice to improve", example: "Thank you for your honest feedback.", hint: "Pratikriya / sujhaav" },
+      { word: "Resolve", meaning: "Fix or solve a problem", example: "We resolved the login error quickly.", hint: "Sodavane (सोडवणे)" },
+      { word: "Schedule", meaning: "Planned date and time", example: "Let us schedule a short call at 4 PM.", hint: "Velapatrak (वेळापत्रक)" },
+      { word: "Efficient", meaning: "Working well without wasting time", example: "This ERP sheet makes billing more efficient.", hint: "Karyaksham (कार्यक्षम)" },
+      { word: "Confirm", meaning: "Check and say yes clearly", example: "Please confirm if you received the file.", hint: "Khatri karne (खात्री करणे)" },
+      { word: "Deploy", meaning: "Launch an app or update live", example: "We will deploy the new build tonight.", hint: "Live karne" },
+      { word: "Debug", meaning: "Find and fix code errors", example: "I spent an hour debugging the form.", hint: "Chuka shodhun durust karne" },
+      { word: "Approach", meaning: "Way of solving something", example: "That is a simple and practical approach.", hint: "Drishtikon / paddhat" },
+      { word: "Appreciate", meaning: "Thank warmly for help/effort", example: "I really appreciate your guidance.", hint: "Aabhar manne / kautuk karne" }
+    ];
+
+    const GRAMMAR_CHEAT = [
+      ["Myself Rohan.", "My name is Rohan. / I am Rohan."],
+      ["I am having one doubt.", "I have a doubt / question."],
+      ["Yesterday I didn't went.", "Yesterday I didn't go."],
+      ["Please revert back soon.", "Please reply soon."],
+      ["I am pass out in 2026.", "I graduated in 2026."],
+      ["This method is more better.", "This method is better."],
+      ["He is my cousin brother.", "He is my cousin."],
+      ["Today morning I reached early.", "This morning I arrived early."],
+      ["What is your good name?", "What is your name? / May I know your name?"],
+      ["Do one thing, send mail.", "Could you please send the email?"]
+    ];
+
+    // -------- Helpers --------
+    const el = (id) => document.getElementById(id);
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function copyTextSafe(txt, okMsg = "Copied!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+      } else {
+        fallbackCopy(txt, okMsg);
+      }
+    }
+    function fallbackCopy(txt, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); } catch { showToast("Copy failed"); }
+      document.body.removeChild(ta);
+    }
+
+    function setAiBadge(mode) {
+      const badge = el("aiStatus");
+      badge.classList.remove("pill-live", "pill-warn");
+      if (mode === "live") { badge.textContent = "AI: Live Gemini"; badge.classList.add("pill-live"); }
+      else if (mode === "thinking") { badge.textContent = "AI: Thinking..."; }
+      else if (mode === "local") { badge.textContent = "AI: Built-in"; badge.classList.add("pill-warn"); }
+      else { badge.textContent = "AI: Auto"; }
+    }
+
+    function parseJsonLoose(rawText) {
+      if (!rawText) return null;
+      const cleaned = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      try { return JSON.parse(cleaned); }
+      catch {
+        const a = cleaned.indexOf("{");
+        const b = cleaned.lastIndexOf("}");
+        const arrA = cleaned.indexOf("[");
+        const arrB = cleaned.lastIndexOf("]");
+        if (a !== -1 && b > a && (arrA === -1 || a < arrA)) {
+          try { return JSON.parse(cleaned.slice(a, b + 1)); } catch { return null; }
+        }
+        if (arrA !== -1 && arrB > arrA) {
+          try { return JSON.parse(cleaned.slice(arrA, arrB + 1)); } catch { return null; }
+        }
+        return null;
+      }
+    }
+
+    async function callGemini({ systemText, userText, maxTokens = 500, timeoutMs = 15000 }) {
+      const customProxy = state.proxyUrl.trim();
+      const customKey = state.apiKey.trim();
+      const useDirectKey = !customProxy && Boolean(customKey);
+      const endpoint = useDirectKey
+        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+        : (customProxy || DEFAULT_PROXY_PATH);
+      const headers = { "Content-Type": "application/json" };
+      if (useDirectKey) headers["x-goog-api-key"] = customKey;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      setAiBadge("thinking");
+      try {
+        const r = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          signal: controller.signal,
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemText }] },
+            contents: [{ role: "user", parts: [{ text: userText }] }],
+            generationConfig: { maxOutputTokens: maxTokens }
+          })
+        });
+        if (!r.ok) return null;
+        const d = await r.json();
+        const parts = d?.candidates?.[0]?.content?.parts || [];
+        const txt = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("").trim();
+        setAiBadge(txt ? "live" : "local");
+        return txt || null;
+      } catch {
+        setAiBadge("local");
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Detect Marathi / Hindi script or common Romanized words
+    function detectInputLang(text) {
+      if (/[\u0900-\u097F]/.test(text)) {
+        if (/[ळ]|\b(आहे|नाही|माझे|तुम्ही|मला|करा|झाले)\b/.test(text)) return "marathi";
+        return "hindi";
+      }
+      if (/\b(aahe|nahi|mazha|maze|tumhi|mala|karaycha|zala|chhaan|madad|vel)\b/i.test(text)) return "marathi";
+      if (/\b(hai|nahin|mera|mujhe|aap|karna|bahut|achha|kaise|kya)\b/i.test(text)) return "hinglish";
+      return "english";
+    }
+
+    // -------- Remote config.json Loader (updates Settings → About & Student) --------
+    fetch("./config.json?t=" + Date.now())
+      .then((r) => r.json())
+      .then((cfg) => {
+        window.DTECH_CONFIG = cfg;
+        if (cfg.noticeBanner) el("aboutNoticeText").textContent = cfg.noticeBanner;
+        if (cfg.appVersion) el("aboutVersionTag").textContent = "v" + cfg.appVersion;
+        if (cfg.todayTopic) {
+          PROMPTS["Self Intro"] = cfg.todayTopic;
+          if (state.mode === "Self Intro") el("topicPrompt").textContent = cfg.todayTopic;
+        }
+        if (cfg.proxyUrl && !state.proxyUrl) {
+          state.proxyUrl = cfg.proxyUrl;
+          updateAiSettingsLabel();
+        }
+      })
+      .catch(() => {});
+
+    // -------- Navigation Tabs --------
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll(".tab-view").forEach((v) => v.classList.add("hidden"));
+      const target = el("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach((b) =>
+        b.classList.toggle("active", b.dataset.tab === tabName)
+      );
+      if (tabName === "scorecard") renderScoreCardPage();
+      if (tabName === "dosdonts") renderDosDonts();
+      if (tabName === "motivation") renderMotivation();
+      if (tabName === "settings") renderSettingsAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-tab").forEach((b) =>
+      b.addEventListener("click", () => switchTab(b.dataset.tab))
+    );
+    el("openCardBtn").addEventListener("click", () => {
+      if (el("appShell").classList.contains("hidden")) enterStudio(el("studentName").value.trim(), el("studentBatch").value.trim());
+      switchTab("scorecard");
+    });
+    el("openSettingsBtn").addEventListener("click", () => {
+      if (el("appShell").classList.contains("hidden")) enterStudio(el("studentName").value.trim(), el("studentBatch").value.trim());
+      switchTab("settings");
+    });
+    el("jumpScoreBtn").addEventListener("click", () => switchTab("scorecard"));
+    el("scPracticeBtn").addEventListener("click", () => switchTab("coach"));
+
+    // Settings sub-tabs
+    document.querySelectorAll("#settingsSubTabs .chip").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#settingsSubTabs .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.querySelectorAll(".settings-sub").forEach((s) => s.classList.add("hidden"));
+        el("sub-" + b.dataset.sub).classList.remove("hidden");
+        renderSettingsAll();
+      })
+    );
+
+    // -------- Coach Stage & Video Loop Hooks --------
+    function initCoachMedia() {
+      const media = COACH_MEDIA[state.coach] || COACH_MEDIA.aryan;
+      const stage = el("coachStage");
+      const img = el("coachImg");
+      const idleV = el("coachIdleVideo");
+      const talkV = el("coachTalkVideo");
+      const playBtn = el("tapPlayVideoBtn");
+
+      img.src = media.poster;
+      el("coachFallback").classList.add("hidden");
+      img.classList.remove("hidden");
+
+      if (media.idleVideo) {
+        stage.classList.add("video-mode");
+        idleV.src = media.idleVideo;
+        idleV.classList.remove("hidden");
+        if (media.talkVideo) talkV.src = media.talkVideo;
+        idleV.play().catch(() => playBtn.classList.remove("hidden"));
+      } else {
+        stage.classList.remove("video-mode");
+        idleV.classList.add("hidden");
+        talkV.classList.add("hidden");
+        playBtn.classList.add("hidden");
+      }
+    }
+    el("tapPlayVideoBtn").addEventListener("click", () => {
+      const idleV = el("coachIdleVideo");
+      idleV.play().then(() => el("tapPlayVideoBtn").classList.add("hidden")).catch(() => {});
+    });
+    el("coachImg").addEventListener("error", () => {
+      if (!COACH_MEDIA[state.coach]?.idleVideo) {
+        el("coachImg").classList.add("hidden");
+        el("coachFallback").classList.remove("hidden");
+      }
+    });
+
+    function setStageSpeaking(isSpeaking) {
+      const media = COACH_MEDIA[state.coach];
+      el("coachStage").classList.toggle("speaking", isSpeaking);
+      if (media && media.talkVideo && media.idleVideo) {
+        const idleV = el("coachIdleVideo");
+        const talkV = el("coachTalkVideo");
+        if (isSpeaking) {
+          idleV.classList.add("hidden");
+          talkV.classList.remove("hidden");
+          talkV.currentTime = 0;
+          talkV.play().catch(() => {});
+        } else {
+          talkV.classList.add("hidden");
+          talkV.pause();
+          idleV.classList.remove("hidden");
+          idleV.play().catch(() => {});
+        }
+      }
+    }
+
+    // -------- Voice Output (TTS) --------
+    let voices = [];
+    function loadVoices() {
+      if ("speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || [];
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = 587;
+        g.gain.setValueAtTime(0.06, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.2);
+      } catch {}
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setStageSpeaking(false);
+      el("stageStateText").textContent = "Ready to listen";
+      el("audioStatus").textContent = "Voice: Ready";
+    }
+
+    function speakText(text, langCode = "en-IN") {
+      if (!text) return;
+      if (!("speechSynthesis" in window)) {
+        el("audioStatus").textContent = "Voice: Not supported";
+        showToast("Voice playback not supported here");
+        return;
+      }
+      stopSpeaking();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = parseFloat(state.speed) || 0.86;
+      u.pitch = 0.96;
+      u.lang = langCode;
+      const l = langCode.toLowerCase();
+      const pick =
+        voices.find((v) => v.lang.toLowerCase().includes(l) && /male|ravi|prabhat|rishi/i.test(v.name)) ||
+        voices.find((v) => v.lang.toLowerCase().includes(l)) ||
+        voices.find((v) => v.lang.toLowerCase().includes("en-in")) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith("en"));
+      if (pick) u.voice = pick;
+
+      u.onstart = () => {
+        setStageSpeaking(true);
+        el("stageStateText").textContent = "Coach speaking...";
+        el("audioStatus").textContent = "Voice: Playing";
+      };
+      u.onend = () => {
+        setStageSpeaking(false);
+        el("stageStateText").textContent = "Ready to listen";
+        el("audioStatus").textContent = "Voice: Ready";
+      };
+      u.onerror = () => {
+        setStageSpeaking(false);
+        el("audioStatus").textContent = "Voice: Check volume";
+      };
+      setTimeout(() => window.speechSynthesis.speak(u), 50);
+    }
+
+    el("testVoiceBtn").addEventListener("click", () => {
+      playChime();
+      speakText(`Hello ${state.name || "friend"}! I am Coach Aryan from TECH POINT. Let us practice simple English together.`);
+    });
+    el("stopVoiceBtn").addEventListener("click", stopSpeaking);
+
+    // Sync speed and help language controls across Coach + Settings
+    function applyVoiceDefaults() {
+      el("speedSelect").value = state.speed;
+      el("stSpeedSelect").value = state.speed;
+      el("langHelpSelect").value = state.helpLang;
+      el("stLangSelect").value = state.helpLang;
+    }
+    el("speedSelect").addEventListener("change", () => {
+      state.speed = el("speedSelect").value;
+      localStorage.setItem("dt_coach_speed", state.speed);
+      el("stSpeedSelect").value = state.speed;
+    });
+    el("langHelpSelect").addEventListener("change", () => {
+      state.helpLang = el("langHelpSelect").value;
+      localStorage.setItem("dt_help_lang", state.helpLang);
+      el("stLangSelect").value = state.helpLang;
+    });
+
+    // -------- Speech Capture --------
+    function toggleListen() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Voice typing works best in Chrome — type below!");
+        return;
+      }
+      if (state.listening && state.recognition) {
+        state.recognition.stop();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = el("speechLangSelect").value || "en-IN";
+      rec.interimResults = true;
+      rec.continuous = false;
+      state.recognition = rec;
+      state.listening = true;
+      state.listenStartMs = Date.now();
+      el("listenBtn").classList.add("active");
+      el("coachStage").classList.add("listening");
+      el("listenLabel").textContent = "Listening... Tap stop";
+      el("stageStateText").textContent = "Listening to you...";
+
+      rec.onresult = (e) => {
+        let txt = "";
+        for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + " ";
+        el("answerInput").value = txt.trim();
+        countFillers(txt);
+      };
+      rec.onend = () => {
+        if (state.listening && state.listenStartMs) {
+          const secs = Math.min(90, Math.round((Date.now() - state.listenStartMs) / 1000));
+          if (secs >= 2) addPracticeSeconds(secs);
+        }
+        state.listening = false;
+        el("listenBtn").classList.remove("active");
+        el("coachStage").classList.remove("listening");
+        el("listenLabel").textContent = "Tap to Speak";
+        el("stageStateText").textContent = "Ready to listen";
+      };
+      rec.onerror = () => rec.onend();
+      rec.start();
+    }
+    el("listenBtn").addEventListener("click", toggleListen);
+
+    function countFillers(txt) {
+      const m = (txt || "").match(/\b(umm+|uhh+|aaa+|actually|basically|like)\b/gi);
+      el("fillerCount").textContent = m ? m.length : 0;
+      return m ? m.length : 0;
+    }
+
+    // -------- Streak & Daily Goal Tracking --------
+    function addPracticeSeconds(sec) {
+      state.todaySeconds = Math.min(3600, (state.todaySeconds || 0) + sec);
+      localStorage.setItem("dt_goal", JSON.stringify({ date: getTodayKey(), seconds: state.todaySeconds }));
+      renderProgress();
+    }
+
+    function getActiveStreak() {
+      const today = getTodayKey();
+      const yest = getYesterdayKey();
+      if (state.lastPracticeDate === today || state.lastPracticeDate === yest) return state.streak;
+      return 0;
+    }
+
+    function recordDailyStreak() {
+      const today = getTodayKey();
+      const yest = getYesterdayKey();
+      if (state.lastPracticeDate === today) return;
+      if (state.lastPracticeDate === yest) state.streak += 1;
+      else state.streak = 1;
+      state.lastPracticeDate = today;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      localStorage.setItem("dt_streak", String(state.streak));
+      localStorage.setItem("dt_best_streak", String(state.bestStreak));
+      localStorage.setItem("dt_last_practice_date", today);
+    }
+
+    function getLevelLabel(rounds, avgScore) {
+      if (rounds >= 15 && avgScore >= 85) return "Pro Communicator";
+      if (rounds >= 8 && avgScore >= 78) return "Confident Speaker";
+      if (rounds >= 3) return "Rising Speaker";
+      return "Starter";
+    }
+
+    // -------- Local Coaching Engine --------
+    function localAnalyze(raw) {
+      let s = raw.trim();
+      const notes = [];
+      const swaps = [];
+      const detected = detectInputLang(raw);
+      const help = state.helpLang;
+
+      const rules = [
+        [/\bi am having\b/gi, "I have", "Use 'I have' instead of 'I am having'.", "'I am having' chya jagi 'I have' vapra."],
+        [/\bdidn['’]?t went\b/gi, "didn't go", "After 'didn't', use base verb 'go'.", "'didn't' nantar 'go' vapra, 'went' nahi."],
+        [/\byesterday i go\b/gi, "Yesterday I went", "For yesterday, use past tense 'went'.", "Kal (yesterday) sathi 'went' vapra."],
+        [/\brevert back\b/gi, "reply", "'Revert back' repeats the idea — say 'reply'.", "'Revert back' chya jagi sadha 'reply' vapra."],
+        [/\bmore better\b/gi, "better", "Say 'better' alone — not 'more better'.", "'more better' nahi, fakt 'better' mhna."],
+        [/\bmyself ([a-z]+)/gi, "My name is $1", "Start introductions with 'My name is...'.", "Self intro 'My name is...' ne suru kara."],
+        [/\bpass ?out\b/gi, "graduated / completed", "Use 'graduated' or 'completed my degree'.", "College purna zhalyala 'graduated' mhna."]
+      ];
+      rules.forEach(([re, fix, en, mr]) => {
+        if (re.test(s)) {
+          s = s.replace(re, fix);
+          notes.push(help === "marathi" ? mr : en);
+          if (!state.mistakes.includes(en)) {
+            state.mistakes.unshift(en);
+            state.mistakes = state.mistakes.slice(0, 10);
+          }
+        }
+      });
+
+      const hardWords = [
+        [/\bcommence\b/gi, "start", "commence → start"],
+        [/\bregarding\b/gi, "about", "regarding → about"],
+        [/\bassistance\b/gi, "help", "assistance → help"],
+        [/\btherefore\b/gi, "so", "therefore → so"],
+        [/\bcomprehend\b/gi, "understand", "comprehend → understand"]
+      ];
+      hardWords.forEach(([re, easy, label]) => {
+        if (re.test(s)) { s = s.replace(re, easy); swaps.push(label); }
+      });
+
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      if (!/[.!?]$/.test(s)) s += ".";
+
+      const fillers = countFillers(raw);
+      const words = raw.trim().split(/\s+/).filter(Boolean);
+      const uniqueWords = new Set(words.map((w) => w.toLowerCase())).size;
+      const grammar = Math.max(45, Math.min(96, 90 - notes.length * 10));
+      const fluency = Math.max(45, Math.min(96, 76 + (words.length >= 8 ? 10 : words.length * 1) - fillers * 5));
+      const confidence = Math.max(45, Math.min(96, 84 - fillers * 6 - (/\b(maybe|sorry|don't know)\b/i.test(raw) ? 8 : 0) + (words.length >= 10 ? 5 : 0)));
+      const vocab = Math.max(45, Math.min(96, 72 + Math.min(18, uniqueWords * 1.4)));
+      const score = Math.round((grammar + fluency + confidence + vocab) / 4);
+
+      const polite = s.replace(/^(i want|give me)/i, "Could you please share");
+      const casual = s.replace(/could you please/gi, "can you");
+      const simple = polite.split(".")[0] + ".";
+      let explain = notes.join(" ");
+      if (!explain) {
+        if (detected === "marathi" || help === "marathi") explain = "Chhaan! Tumche vakya spashta aahe. Ata he English madhe bola.";
+        else if (detected === "hindi" || detected === "hinglish" || help === "hinglish") explain = "Bahut achha! Aapka sentence clear aur simple hai.";
+        else explain = "Great job! Your sentence is clear and easy to understand.";
+      }
+      const followUp = state.mode === "Interview"
+        ? "Good answer! Now tell me: what was one challenge you faced in that project?"
+        : "Nice! Can you add one more short sentence to give an example?";
+
+      return {
+        score,
+        sub: { fluency, grammar, confidence, vocab },
+        better: polite,
+        casual,
+        simple,
+        explain,
+        swaps: swaps.length ? swaps.join(" • ") : "Already using easy, everyday words!",
+        followUp
+      };
+    }
+
+    async function checkAnswer() {
+      const raw = el("answerInput").value.trim();
+      if (!raw) { showToast("Please speak or type a short sentence first."); return; }
+      countFillers(raw);
+
+      let res = localAnalyze(raw);
+      const detected = detectInputLang(raw);
+      const helpLang = state.helpLang;
+
+      const systemText = [
+        "You are Coach Aryan at TECH POINT (India), helping students speak simple, confident Indian English.",
+        `Student input appears to be in: ${detected}. Provide explanation in ${helpLang}.`,
+        "Respond ONLY with a single raw JSON object (no markdown fences, no extra text) with these exact keys:",
+        "- score: integer 40..98",
+        "- fluency: integer 40..98",
+        "- grammar: integer 40..98",
+        "- confidence: integer 40..98",
+        "- vocab: integer 40..98",
+        "- better: corrected sentence in simple polite Indian English",
+        "- casual: corrected sentence in friendly everyday English",
+        "- simple: very short easy-to-speak version",
+        `- explain: 1 short encouraging line explaining the main improvement in ${helpLang}`,
+        "- swaps: hard-to-easy word swaps like 'regarding -> about', or 'Already simple!'",
+        "- mistake: 1 short grammar rule if the student made a real mistake, otherwise \"\"",
+        "- followUp: 1 short natural follow-up question for the student"
+      ].join("\n");
+
+      el("checkBtn").disabled = true;
+      el("checkBtn").textContent = "Checking...";
+      el("stageStateText").textContent = "Coach thinking...";
+
+      const txt = await callGemini({
+        systemText,
+        userText: `Practice mode: ${state.mode}\nPrompt: ${PROMPTS[state.mode] || ""}\nStudent answer: ${raw}`,
+        maxTokens: 520
+      });
+
+      const parsed = parseJsonLoose(txt);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const clamp = (v, fb) => Number.isFinite(Number(v)) ? Math.max(40, Math.min(98, Math.round(Number(v)))) : fb;
+        res = {
+          score: clamp(parsed.score, res.score),
+          sub: {
+            fluency: clamp(parsed.fluency, res.sub.fluency),
+            grammar: clamp(parsed.grammar, res.sub.grammar),
+            confidence: clamp(parsed.confidence, res.sub.confidence),
+            vocab: clamp(parsed.vocab, res.sub.vocab)
+          },
+          better: typeof parsed.better === "string" && parsed.better.trim() ? parsed.better.trim() : res.better,
+          casual: typeof parsed.casual === "string" && parsed.casual.trim() ? parsed.casual.trim() : res.casual,
+          simple: typeof parsed.simple === "string" && parsed.simple.trim() ? parsed.simple.trim() : res.simple,
+          explain: typeof parsed.explain === "string" && parsed.explain.trim() ? parsed.explain.trim() : res.explain,
+          swaps: typeof parsed.swaps === "string" && parsed.swaps.trim() ? parsed.swaps.trim() : res.swaps,
+          followUp: typeof parsed.followUp === "string" && parsed.followUp.trim() ? parsed.followUp.trim() : res.followUp
+        };
+        if (typeof parsed.mistake === "string" && parsed.mistake.trim()) {
+          const tip = parsed.mistake.trim();
+          if (!state.mistakes.includes(tip)) {
+            state.mistakes.unshift(tip);
+            state.mistakes = state.mistakes.slice(0, 10);
+          }
+        }
+      }
+
+      el("checkBtn").disabled = false;
+      el("checkBtn").textContent = "Check My English & Reply";
+      el("stageStateText").textContent = "Ready to listen";
+
+      state.lastScore = res.score;
+      state.lastSub = res.sub;
+      state.lastBetter = res.better;
+      state.lastSimple = res.simple;
+      state.lastCasual = res.casual;
+      state.lastCoachSpeech = `${res.better} ${res.followUp}`;
+
+      recordDailyStreak();
+      addPracticeSeconds(30); // Counts 30s per completed coaching round
+      state.history.push({
+        score: res.score,
+        mode: state.mode,
+        date: new Date().toLocaleDateString("en-IN"),
+        fluency: res.sub.fluency,
+        grammar: res.sub.grammar,
+        confidence: res.sub.confidence,
+        vocab: res.sub.vocab
+      });
+      localStorage.setItem("dt_history", JSON.stringify(state.history.slice(-40)));
+      localStorage.setItem("dt_mistakes", JSON.stringify(state.mistakes));
+
+      el("feedbackArea").classList.remove("hidden");
+      el("scoreVal").textContent = res.score;
+      el("subScoreMiniPills").innerHTML = `
+        <span class="pill">Fluency ${res.sub.fluency}</span>
+        <span class="pill">Grammar ${res.sub.grammar}</span>
+        <span class="pill">Confidence ${res.sub.confidence}</span>
+        <span class="pill">Vocab ${res.sub.vocab}</span>`;
+      el("betterText").textContent = state.tone === "polite" ? res.better : res.casual;
+      el("explainText").textContent = res.explain;
+      el("swapText").textContent = res.swaps;
+      el("followUpText").textContent = res.followUp;
+
+      renderProgress();
+      speakText(state.lastCoachSpeech);
+    }
+
+    el("checkBtn").addEventListener("click", checkAnswer);
+    el("hearCoachBtn").addEventListener("click", () => speakText(state.lastCoachSpeech));
+    el("toneToggleBtn").addEventListener("click", () => {
+      state.tone = state.tone === "polite" ? "casual" : "polite";
+      el("toneToggleBtn").textContent = "Style: " + (state.tone === "polite" ? "Polite" : "Casual");
+      if (state.lastBetter) el("betterText").textContent = state.tone === "polite" ? state.lastBetter : state.lastCasual;
+    });
+    el("simplerBtn").addEventListener("click", () => {
+      if (state.lastSimple) { el("betterText").textContent = state.lastSimple; speakText(state.lastSimple); }
+    });
+
+    // Rescue, Samples, Modes, Challenge
+    el("toggleRescueBtn").addEventListener("click", () => el("rescueBar").classList.toggle("hidden"));
+    el("rescueBtn").addEventListener("click", () => {
+      const w = el("rescueInput").value.trim().toLowerCase();
+      const hit = RESCUE_DICT[w];
+      el("rescueOut").innerHTML = hit
+        ? `<b>${escHtml(w)}</b> → <b>${escHtml(hit.en)}</b><br/>Try saying: "${escHtml(hit.s)}"`
+        : "Try words like <b>aatmvishwas</b>, <b>samasya</b>, <b>madad</b>, <b>tayari</b>, <b>yash</b>, or <b>sandhi</b>.";
+    });
+    el("sample1Btn").addEventListener("click", () => { el("answerInput").value = "Myself Rahul and I am pass out from college this year. I want to join IT job."; });
+    el("sample2Btn").addEventListener("click", () => { el("answerInput").value = "Yesterday I go to class and I didn't went late."; });
+    el("sample3Btn").addEventListener("click", () => { el("answerInput").value = "I am having one doubt regarding this work, please revert back with assistance."; });
+    el("clearInputBtn").addEventListener("click", () => { el("answerInput").value = ""; el("fillerCount").textContent = "0"; });
+    el("clearMistakesBtn").addEventListener("click", () => {
+      state.mistakes = [];
+      localStorage.setItem("dt_mistakes", "[]");
+      renderProgress();
+      showToast("Mistakes notebook cleared");
+    });
+
+    document.querySelectorAll("#modePills .chip").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#modePills .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.mode = b.dataset.mode;
+        el("topicPrompt").textContent = PROMPTS[state.mode];
+      })
+    );
+
+    el("nextChallengeBtn").addEventListener("click", () => {
+      state.challengeIdx = (state.challengeIdx + 1) % CHALLENGES.length;
+      el("challengePromptText").textContent = CHALLENGES[state.challengeIdx];
+    });
+    el("useChallengeBtn").addEventListener("click", () => {
+      el("topicPrompt").textContent = CHALLENGES[state.challengeIdx];
+      el("answerInput").focus();
+      showToast("Challenge loaded in prompt box");
+    });
+    el("startChallengeBtn").addEventListener("click", () => {
+      clearInterval(state.challengeTimer);
+      let left = 30;
+      el("challengeTimerPill").textContent = `${left}s left`;
+      el("startChallengeBtn").textContent = "⏱ Running...";
+      state.challengeTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(state.challengeTimer);
+          el("challengeTimerPill").textContent = "Done! +30s";
+          el("startChallengeBtn").textContent = "▶ Start 30s Timer";
+          addPracticeSeconds(30);
+          recordDailyStreak();
+          playChime();
+          showToast("30-sec challenge complete!");
+        } else {
+          el("challengeTimerPill").textContent = `${left}s left`;
+        }
+      }, 1000);
+    });
+
+    function renderProgress() {
+      const s = getActiveStreak();
+      el("streakCount").textContent = s;
+      el("miniGoalText").textContent = `${Math.min(state.todaySeconds, DAILY_GOAL_SEC)}s`;
+      el("sessionCountPill").textContent = `${state.history.length} rounds`;
+      const list = el("mistakesList");
+      if (!state.mistakes.length) {
+        list.innerHTML = "Your common slip-ups will appear here so you can revise them in 2 minutes.";
+      } else {
+        list.innerHTML = state.mistakes.map((m) => `<div class="mistake-item">• ${escHtml(m)}</div>`).join("");
+      }
+      el("favCountTop").textContent = state.favQuotes.length;
+    }
+
+    // -------- TAB 2: Do's & Don'ts --------
+    let activeDdCat = "All";
+    function renderDosDonts() {
+      // Optional YouTube Unlisted Demo slot
+      const doId = COACH_MEDIA.demoVideos.aryanDoIntroId;
+      const dontId = COACH_MEDIA.demoVideos.aryanDontIntroId;
+      if (doId || dontId) {
+        el("ddVideoWrap").classList.remove("hidden");
+        el("ddVideoGrid").innerHTML = [
+          doId ? `<div><span class="pill pill-live" style="margin-bottom:4px">DO Demo</span><div class="yt-slot"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(doId)}?playsinline=1&rel=0" allowfullscreen loading="lazy"></iframe></div></div>` : "",
+          dontId ? `<div><span class="pill" style="background:var(--err-bg);color:var(--err);border-color:var(--err-bd);margin-bottom:4px">DON'T Demo</span><div class="yt-slot"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(dontId)}?playsinline=1&rel=0" allowfullscreen loading="lazy"></iframe></div></div>` : ""
+        ].join("");
+      }
+
+      const all = [...state.customDd, ...DEFAULT_DOS_DONTS];
+      const filtered = activeDdCat === "All" ? all : all.filter((x) => x.cat === activeDdCat);
+      el("ddCountPill").textContent = `${filtered.length} cards`;
+
+      el("ddGrid").innerHTML = filtered.map((item, idx) => `
+        <article class="dd-card">
+          <div class="between">
+            <span class="pill pill-navy">${escHtml(item.cat)}</span>
+            ${item.ai ? `<span class="pill pill-live">AI Added</span>` : ""}
+          </div>
+          <div class="dd-split">
+            <div class="dd-dont">
+              <div class="dd-tag">✕ DON'T</div>
+              <div>${escHtml(item.dont)}</div>
+            </div>
+            <div class="dd-do">
+              <div class="dd-tag">✓ DO</div>
+              <div>${escHtml(item.do)}</div>
+            </div>
+          </div>
+          <div style="font-size:0.79rem;color:var(--muted)"><b>Tip:</b> ${escHtml(item.tip)}</div>
+          <div class="row">
+            <button class="btn-primary btn-xs" data-dd-hear="${idx}">▶ Hear DO</button>
+            <button class="btn-soft btn-xs" data-dd-practice="${idx}">Practice This</button>
+            <button class="btn-ghost btn-xs" data-dd-copy="${idx}">Copy</button>
+          </div>
+        </article>`).join("");
+
+      el("ddGrid").querySelectorAll("[data-dd-hear]").forEach((btn) =>
+        btn.addEventListener("click", () => speakText(filtered[Number(btn.dataset.ddHear)].do))
+      );
+      el("ddGrid").querySelectorAll("[data-dd-practice]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.ddPractice)];
+          switchTab("coach");
+          el("topicPrompt").textContent = `Say this naturally in your own words: "${item.do}"`;
+          el("answerInput").value = "";
+          el("answerInput").focus();
+        })
+      );
+      el("ddGrid").querySelectorAll("[data-dd-copy]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.ddCopy)];
+          copyTextSafe(`DON'T: ${item.dont}\nDO: ${item.do}\nTip: ${item.tip}\n— D.Tech Point AI Coach`);
+        })
+      );
+    }
+
+    document.querySelectorAll("#ddFilterRow .chip").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#ddFilterRow .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeDdCat = b.dataset.cat;
+        renderDosDonts();
+      })
+    );
+
+    el("genDdBtn").addEventListener("click", async () => {
+      const topic = el("ddTopicInput").value.trim() || el("ddCatSelect").value;
+      const cat = el("ddCatSelect").value;
+      el("genDdBtn").disabled = true;
+      el("genDdBtn").textContent = "Generating...";
+      const txt = await callGemini({
+        systemText: "You are an Indian IT communication trainer at D.Tech Point. Return ONLY a raw JSON array (no markdown fences) of 2 practical Do/Don't objects with keys: dont, do, tip. Keep each string concise and natural for Indian college students.",
+        userText: `Create 2 Do's and Don'ts cards for category "${cat}" focused on: ${topic}`,
+        maxTokens: 450
+      });
+      el("genDdBtn").disabled = false;
+      el("genDdBtn").textContent = "Generate (AI)";
+      const arr = parseJsonLoose(txt);
+      if (Array.isArray(arr) && arr.length) {
+        const clean = arr.slice(0, 3).filter((x) => x && x.dont && x.do).map((x) => ({
+          cat, dont: String(x.dont), do: String(x.do), tip: String(x.tip || "Keep it calm and clear."), ai: true
+        }));
+        if (clean.length) {
+          state.customDd = [...clean, ...state.customDd].slice(0, 20);
+          localStorage.setItem("dt_custom_dosdonts", JSON.stringify(state.customDd));
+          activeDdCat = cat;
+          document.querySelectorAll("#ddFilterRow .chip").forEach((x) => x.classList.toggle("active", x.dataset.cat === cat));
+          el("ddTopicInput").value = "";
+          renderDosDonts();
+          showToast(`Added ${clean.length} AI cards!`);
+          return;
+        }
+      }
+      showToast("AI busy — showing built-in pack!");
+    });
+
+    // -------- TAB 3: Motivation --------
+    function isQuoteFav(text) {
+      return state.favQuotes.some((q) => q.text === text);
+    }
+    function setHeroQuote(qObj, source = "Offline Pack") {
+      state.currentQuote = { ...qObj, source };
+      el("heroCatPill").textContent = qObj.cat || state.motCat;
+      el("heroSourcePill").textContent = source;
+      el("heroQuoteText").textContent = `"${qObj.text}"`;
+      el("heroQuoteTip").textContent = `Action today: ${qObj.tip || "Practice 1 sentence aloud."}`;
+      el("heroSaveBtn").textContent = isQuoteFav(qObj.text) ? "♥ Saved" : "♡ Save Favorite";
+    }
+
+    function renderMotivation() {
+      if (!state.currentQuote) setHeroQuote(OFFLINE_QUOTES[0]);
+      el("favCountTop").textContent = state.favQuotes.length;
+      el("heroSaveBtn").textContent = isQuoteFav(state.currentQuote.text) ? "♥ Saved" : "♡ Save Favorite";
+
+      const list = state.showingFavsOnly ? state.favQuotes : OFFLINE_QUOTES.filter((q) => q.cat === state.motCat || state.motCat === "All");
+      const showList = state.showingFavsOnly ? state.favQuotes : (list.length ? list : OFFLINE_QUOTES);
+      el("motListTitle").textContent = state.showingFavsOnly ? "Your Saved Favorites" : `${state.motCat} — Offline Pack`;
+      el("motPackCount").textContent = `${showList.length} quotes`;
+
+      if (!showList.length) {
+        el("motGrid").innerHTML = `<div class="fb-note">No saved quotes yet. Tap "♡ Save Favorite" above to save quotes.</div>`;
+        return;
+      }
+
+      el("motGrid").innerHTML = showList.map((q, i) => `
+        <div class="quote-item">
+          <div>
+            <span class="pill" style="margin-bottom:6px">${escHtml(q.cat)}</span>
+            <div style="font-size:0.87rem;font-weight:700;color:var(--navy)">"${escHtml(q.text)}"</div>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:4px">${escHtml(q.tip || "")}</div>
+          </div>
+          <div class="row">
+            <button class="btn-soft btn-xs" data-mq-pick="${i}">Show</button>
+            <button class="btn-ghost btn-xs" data-mq-copy="${i}">Copy</button>
+            <button class="btn-wa btn-xs" data-mq-wa="${i}">Share</button>
+            ${state.showingFavsOnly ? `<button class="btn-danger btn-xs" data-mq-del="${i}">Remove</button>` : ""}
+          </div>
+        </div>`).join("");
+
+      el("motGrid").querySelectorAll("[data-mq-pick]").forEach((b) =>
+        b.addEventListener("click", () => {
+          setHeroQuote(showList[Number(b.dataset.mqPick)], state.showingFavsOnly ? "Saved" : "Offline Pack");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+      );
+      el("motGrid").querySelectorAll("[data-mq-copy]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const q = showList[Number(b.dataset.mqCopy)];
+          copyTextSafe(`"${q.text}"\n${q.tip || ""}\n— D.Tech Point AI Coach`);
+        })
+      );
+      el("motGrid").querySelectorAll("[data-mq-wa]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const q = showList[Number(b.dataset.mqWa)];
+          const msg = `"${q.text}"\n\nTip: ${q.tip || "Practice 2 min daily."}\n— D.Tech Point AI Coach`;
+          window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        })
+      );
+      el("motGrid").querySelectorAll("[data-mq-del]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const q = showList[Number(b.dataset.mqDel)];
+          state.favQuotes = state.favQuotes.filter((x) => x.text !== q.text);
+          localStorage.setItem("dt_fav_quotes", JSON.stringify(state.favQuotes));
+          renderMotivation();
+          renderSettingsAll();
+        })
+      );
+    }
+
+    document.querySelectorAll("#motCatRow .chip").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#motCatRow .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.motCat = b.dataset.mcat;
+        state.showingFavsOnly = false;
+        const pool = OFFLINE_QUOTES.filter((q) => q.cat === state.motCat);
+        if (pool.length) setHeroQuote(pool[0], "Offline Pack");
+        renderMotivation();
+      })
+    );
+
+    el("toggleFavViewBtn").addEventListener("click", () => {
+      state.showingFavsOnly = !state.showingFavsOnly;
+      el("toggleFavViewBtn").textContent = state.showingFavsOnly ? "Show Pack" : `Saved (${state.favQuotes.length})`;
+      renderMotivation();
+    });
+
+    el("nextOfflineMotBtn").addEventListener("click", () => {
+      const pool = OFFLINE_QUOTES.filter((q) => q.cat === state.motCat);
+      const use = pool.length ? pool : OFFLINE_QUOTES;
+      state.motIdx = (state.motIdx + 1) % use.length;
+      setHeroQuote(use[state.motIdx], "Offline Pack");
+    });
+
+    el("genMotBtn").addEventListener("click", async () => {
+      const lang = el("motLangSelect").value;
+      el("genMotBtn").disabled = true;
+      el("genMotBtn").textContent = "Generating...";
+      const txt = await callGemini({
+        systemText: `You are Coach Aryan, a practical and encouraging Indian IT trainer at D.Tech Point. Generate ONE fresh, grounded, inspiring motivation message (not cliché) for Indian college/IT students in ${lang}. Return ONLY raw JSON with keys: text (1-2 short punchy sentences), tip (1 concrete action for today).`,
+        userText: `Category: ${state.motCat}. Language: ${lang}. Student name: ${state.name || "Student"}.`,
+        maxTokens: 260
+      });
+      el("genMotBtn").disabled = false;
+      el("genMotBtn").textContent = "✦ Generate New (AI)";
+      const parsed = parseJsonLoose(txt);
+      if (parsed && parsed.text) {
+        setHeroQuote({ cat: state.motCat, text: String(parsed.text).replace(/^"|"$/g, ""), tip: String(parsed.tip || "Speak one confident sentence today.") }, `AI • ${lang}`);
+        showToast("Fresh motivation generated!");
+      } else {
+        const pool = OFFLINE_QUOTES.filter((q) => q.cat === state.motCat);
+        const use = pool.length ? pool : OFFLINE_QUOTES;
+        state.motIdx = (state.motIdx + 1) % use.length;
+        setHeroQuote(use[state.motIdx], "Offline Pack");
+        showToast("Offline backup quote loaded");
+      }
+    });
+
+    el("heroListenBtn").addEventListener("click", () => {
+      if (!state.currentQuote) return;
+      const lang = el("motLangSelect").value;
+      const code = lang === "marathi" ? "mr-IN" : lang === "hinglish" ? "hi-IN" : "en-IN";
+      speakText(`${state.currentQuote.text} ${state.currentQuote.tip || ""}`, code);
+    });
+    el("heroSaveBtn").addEventListener("click", () => {
+      if (!state.currentQuote) return;
+      if (isQuoteFav(state.currentQuote.text)) {
+        state.favQuotes = state.favQuotes.filter((q) => q.text !== state.currentQuote.text);
+        showToast("Removed from saved");
+      } else {
+        state.favQuotes.unshift({ cat: state.currentQuote.cat, text: state.currentQuote.text, tip: state.currentQuote.tip });
+        state.favQuotes = state.favQuotes.slice(0, 40);
+        showToast("Saved to favorites!");
+      }
+      localStorage.setItem("dt_fav_quotes", JSON.stringify(state.favQuotes));
+      renderMotivation();
+      renderProgress();
+    });
+    el("heroCopyBtn").addEventListener("click", () => {
+      if (!state.currentQuote) return;
+      copyTextSafe(`"${state.currentQuote.text}"\nTip: ${state.currentQuote.tip || ""}\n— D.Tech Point AI Coach`);
+    });
+    el("heroWaBtn").addEventListener("click", () => {
+      if (!state.currentQuote) return;
+      const msg = `"${state.currentQuote.text}"\n\nTip: ${state.currentQuote.tip || ""}\n— D.Tech Point AI Coach`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+
+    el("pepBtn").addEventListener("click", async () => {
+      const feeling = el("pepInput").value.trim();
+      if (!feeling) { showToast("Write how you feel first!"); return; }
+      const lang = el("motLangSelect").value;
+      el("pepBtn").disabled = true;
+      el("pepOut").textContent = "Coach Aryan is thinking...";
+      const txt = await callGemini({
+        systemText: `You are Coach Aryan at D.Tech Point. Reply warmly in 2-3 short practical sentences in ${lang} with one immediate action tip. No markdown.`,
+        userText: `Student ${state.name || ""} says: ${feeling}`,
+        maxTokens: 200
+      });
+      el("pepBtn").disabled = false;
+      const fallback = `You've got this, ${state.name || "friend"}! Take one slow breath, speak slightly slower, and focus on one clear sentence at a time.`;
+      const finalTxt = txt || fallback;
+      el("pepOut").textContent = finalTxt;
+      speakText(finalTxt, lang === "marathi" ? "mr-IN" : lang === "hinglish" ? "hi-IN" : "en-IN");
+    });
+
+    // -------- TAB 4: Score Card Page (Full Preview + Explicit Download/Share) --------
+    function drawScoreCanvas() {
+      const c = el("scoreCanvas");
+      const ctx = c.getContext("2d");
+      const avg = state.history.length
+        ? Math.round(state.history.reduce((a, b) => a + (Number(b.score) || 0), 0) / state.history.length)
+        : state.lastScore;
+      const streak = getActiveStreak();
+      const level = getLevelLabel(state.history.length, avg);
+
+      ctx.fillStyle = "#F1F7FC"; ctx.fillRect(0, 0, 1080, 1350);
+      ctx.fillStyle = "#0B2545"; ctx.fillRect(0, 0, 1080, 290);
+      ctx.fillStyle = "#0EA5E9"; ctx.fillRect(0, 280, 1080, 14);
+
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 60px Arial"; ctx.fillText("D.Tech AI Coach", 80, 130);
+      ctx.fillStyle = "#7DD3FC"; ctx.font = "bold 28px Arial"; ctx.fillText("TECH POINT • IT / ERP TRAINING", 80, 188);
+      ctx.fillStyle = "#0EA5E9"; ctx.fillRect(720, 88, 280, 56);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 24px Arial"; ctx.fillText(level.toUpperCase(), 745, 125);
+
+      ctx.fillStyle = "#0B2545"; ctx.font = "bold 50px Arial";
+      ctx.fillText((state.name || "D.Tech Student").slice(0, 26), 80, 395);
+      ctx.fillStyle = "#526D82"; ctx.font = "30px Arial";
+      ctx.fillText(`Batch: ${(state.batch || "TECH POINT").slice(0, 20)}  •  Mode: ${state.mode}`, 80, 448);
+
+      // Main Score Card
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(80, 495, 920, 265);
+      ctx.strokeStyle = "#D5E6F5"; ctx.lineWidth = 4; ctx.strokeRect(80, 495, 920, 265);
+      ctx.fillStyle = "#0284C7"; ctx.font = "bold 28px Arial"; ctx.fillText("FLUENCY & CONFIDENCE SCORE", 125, 562);
+      ctx.fillStyle = "#0B2545"; ctx.font = "bold 148px Arial"; ctx.fillText(`${state.lastScore}/100`, 125, 718);
+
+      // Sub-score Bars
+      const subs = [
+        ["Fluency", state.lastSub.fluency],
+        ["Grammar", state.lastSub.grammar],
+        ["Confidence", state.lastSub.confidence],
+        ["Vocabulary", state.lastSub.vocab]
+      ];
+      let y = 825;
+      subs.forEach(([label, val]) => {
+        ctx.fillStyle = "#102A43"; ctx.font = "bold 28px Arial"; ctx.fillText(label, 80, y);
+        ctx.fillText(`${val}%`, 920, y);
+        ctx.fillStyle = "#D5E6F5"; ctx.fillRect(80, y + 14, 920, 20);
+        ctx.fillStyle = "#0EA5E9"; ctx.fillRect(80, y + 14, Math.round(9.2 * val), 20);
+        y += 82;
+      });
+
+      // Stats Footer Strip
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(80, 1140, 920, 90);
+      ctx.strokeStyle = "#D5E6F5"; ctx.lineWidth = 3; ctx.strokeRect(80, 1140, 920, 90);
+      ctx.fillStyle = "#0B2545"; ctx.font = "bold 28px Arial";
+      ctx.fillText(`Streak: ${streak}d    •    Best: ${state.bestStreak}d    •    Rounds: ${state.history.length}`, 120, 1196);
+
+      ctx.fillStyle = "#0B2545"; ctx.font = "bold 28px Arial"; ctx.fillText("D.Tech Point Official Practice Portal", 80, 1280);
+      ctx.fillStyle = "#526D82"; ctx.font = "25px Arial"; ctx.fillText("Engineered by Pranav Rohidas Gawali", 80, 1320);
+    }
+
+    function getScoreSummaryText() {
+      const avg = state.history.length
+        ? Math.round(state.history.reduce((a, b) => a + (Number(b.score) || 0), 0) / state.history.length)
+        : state.lastScore;
+      return `My D.Tech AI Coach Score Card\nName: ${state.name || "Student"} (${state.batch})\nLevel: ${getLevelLabel(state.history.length, avg)}\nLatest Score: ${state.lastScore}/100\nFluency: ${state.lastSub.fluency}% | Grammar: ${state.lastSub.grammar}% | Confidence: ${state.lastSub.confidence}% | Vocab: ${state.lastSub.vocab}%\nStreak: ${getActiveStreak()}d (Best: ${state.bestStreak}d) | Rounds: ${state.history.length}\n— D.Tech Point AI Coach`;
+    }
+
+    function renderScoreCardPage() {
+      const avg = state.history.length
+        ? Math.round(state.history.reduce((a, b) => a + (Number(b.score) || 0), 0) / state.history.length)
+        : state.lastScore;
+      el("scOverall").textContent = state.lastScore;
+      el("scStreak").textContent = `${getActiveStreak()}d`;
+      el("scBestStreak").textContent = `${state.bestStreak}d`;
+      el("scSessions").textContent = state.history.length;
+      el("scLevelBadge").textContent = getLevelLabel(state.history.length, avg);
+      el("scAvgPill").textContent = `Avg: ${avg}`;
+
+      ["fluency", "grammar", "confidence", "vocab"].forEach((k) => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        el("val" + cap).textContent = `${state.lastSub[k]}%`;
+        el("bar" + cap).style.width = `${state.lastSub[k]}%`;
+      });
+
+      const pct = Math.min(100, Math.round((state.todaySeconds / DAILY_GOAL_SEC) * 100));
+      el("scGoalLabel").textContent = `${Math.min(state.todaySeconds, DAILY_GOAL_SEC)}s / ${DAILY_GOAL_SEC}s completed`;
+      el("scGoalFill").style.width = `${pct}%`;
+
+      drawScoreCanvas();
+    }
+
+    el("downloadCardBtn").addEventListener("click", () => {
+      drawScoreCanvas();
+      const a = document.createElement("a");
+      a.download = "dtech-ai-coach-scorecard.png";
+      a.href = el("scoreCanvas").toDataURL("image/png");
+      a.click();
+      showToast("Score Card PNG downloaded!");
+    });
+    el("copyCardTextBtn").addEventListener("click", () => copyTextSafe(getScoreSummaryText(), "Score Card text copied!"));
+    el("shareCardWaBtn").addEventListener("click", () => {
+      const text = getScoreSummaryText();
+      if (navigator.canShare && el("scoreCanvas").toBlob) {
+        el("scoreCanvas").toBlob((blob) => {
+          if (!blob) { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); return; }
+          const file = new File([blob], "dtech-scorecard.png", { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: "D.Tech AI Coach Score Card", text }).catch(() => {});
+          } else {
+            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+          }
+        }, "image/png");
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
+    });
+
+    // -------- TAB 5: Settings, About & Study Tools --------
+    function updateAiSettingsLabel() {
+      if (state.proxyUrl.trim()) el("aiSettingsBadge").textContent = "Custom Proxy Set";
+      else if (state.apiKey.trim()) el("aiSettingsBadge").textContent = "Direct Test Key";
+      else el("aiSettingsBadge").textContent = "Default: /api/gemini";
+    }
+
+    function renderSettingsAll() {
+      // About & Student
+      el("profileNameInput").value = state.name;
+      el("profileBatchInput").value = state.batch;
+      el("stStreak").textContent = `${getActiveStreak()}d`;
+      el("stBest").textContent = `${state.bestStreak}d`;
+      el("stRounds").textContent = state.history.length;
+      const pct = Math.min(100, Math.round((state.todaySeconds / DAILY_GOAL_SEC) * 100));
+      el("stGoalText").textContent = `${Math.min(state.todaySeconds, DAILY_GOAL_SEC)}s / ${DAILY_GOAL_SEC}s`;
+      el("stGoalFill").style.width = `${pct}%`;
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      el("pwaStatusText").textContent = isStandalone ? "Installed App (PWA)" : "Browser Mode (Add to Home screen)";
+      el("installAppBtn").classList.toggle("hidden", !state.deferredInstallPrompt || isStandalone);
+
+      // Study Tools: Words + Grammar
+      const words = [...state.customWords, ...DEFAULT_WORDS];
+      el("wordsGrid").innerHTML = words.map((w, i) => `
+        <div class="word-card">
+          <div class="between">
+            <b>${escHtml(w.word)}</b>
+            <button class="btn-soft btn-xs" data-word-hear="${i}">▶</button>
+          </div>
+          <div style="font-size:0.8rem;margin-top:3px">${escHtml(w.meaning)}</div>
+          <div style="font-size:0.77rem;color:var(--sky-dark);margin-top:3px">"${escHtml(w.example)}"</div>
+          <div style="font-size:0.73rem;color:var(--muted);margin-top:2px">Hint: ${escHtml(w.hint || "")}</div>
+        </div>`).join("");
+      el("wordsGrid").querySelectorAll("[data-word-hear]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const w = words[Number(b.dataset.wordHear)];
+          speakText(`${w.word}. ${w.example}`);
+        })
+      );
+
+      el("grammarList").innerHTML = GRAMMAR_CHEAT.map(([bad, good]) => `
+        <div class="grammar-row">
+          <div style="color:var(--err)">✕ ${escHtml(bad)}</div>
+          <div style="color:var(--ok);font-weight:700">✓ ${escHtml(good)}</div>
+        </div>`).join("");
+
+      // Saved Motivation & History
+      el("savedFavCount").textContent = `${state.favQuotes.length} saved`;
+      el("savedFavList").innerHTML = state.favQuotes.length
+        ? state.favQuotes.map((q, i) => `
+            <div class="mistake-item between">
+              <div style="flex:1">"${escHtml(q.text)}"</div>
+              <button class="btn-danger btn-xs" data-sfav-del="${i}">Delete</button>
+            </div>`).join("")
+        : 'Tap "Save Favorite" on any quote in the Motivation tab to keep it here.';
+      el("savedFavList").querySelectorAll("[data-sfav-del]").forEach((b) =>
+        b.addEventListener("click", () => {
+          state.favQuotes.splice(Number(b.dataset.sfavDel), 1);
+          localStorage.setItem("dt_fav_quotes", JSON.stringify(state.favQuotes));
+          renderSettingsAll();
+          renderProgress();
+        })
+      );
+
+      el("histCountPill").textContent = `${state.history.length} rounds`;
+      el("historyList").innerHTML = state.history.length
+        ? [...state.history].reverse().slice(0, 20).map((h) => `
+            <div class="history-row">
+              <span><b>${escHtml(h.mode || "Practice")}</b> • ${escHtml(h.date || "")}</span>
+              <span class="pill pill-navy">${escHtml(h.score)}/100</span>
+            </div>`).join("")
+        : "Complete your first practice round to see your history log.";
+
+      // AI & Voice
+      el("stSpeedSelect").value = state.speed;
+      el("stLangSelect").value = state.helpLang;
+      el("proxyInput").value = state.proxyUrl;
+      el("apiKeyInput").value = state.apiKey;
+      updateAiSettingsLabel();
+    }
+
+    el("saveProfileBtn").addEventListener("click", () => {
+      state.name = el("profileNameInput").value.trim() || "Student";
+      state.batch = el("profileBatchInput").value.trim() || "TECH POINT";
+      localStorage.setItem("dt_name", state.name);
+      localStorage.setItem("dt_batch", state.batch);
+      el("greetingUser").textContent = state.name;
+      showToast("Student profile saved!");
+    });
+
+    el("saveAiSettingsBtn").addEventListener("click", () => {
+      state.speed = el("stSpeedSelect").value;
+      state.helpLang = el("stLangSelect").value;
+      state.proxyUrl = el("proxyInput").value.trim();
+      state.apiKey = el("apiKeyInput").value.trim();
+      localStorage.setItem("dt_coach_speed", state.speed);
+      localStorage.setItem("dt_help_lang", state.helpLang);
+      localStorage.setItem("dt_proxy", state.proxyUrl);
+      localStorage.setItem("dt_key", state.apiKey);
+      applyVoiceDefaults();
+      updateAiSettingsLabel();
+      showToast("Settings saved!");
+    });
+
+    el("genWordsBtn").addEventListener("click", async () => {
+      el("genWordsBtn").disabled = true;
+      el("genWordsBtn").textContent = "Generating...";
+      const txt = await callGemini({
+        systemText: "Return ONLY a raw JSON array (no markdown fences) of 5 practical workplace/IT English words for Indian college students. Each item must have keys: word, meaning, example, hint (short Hinglish/Marathi meaning).",
+        userText: "Give 5 fresh everyday office/ERP English words not commonly memorized.",
+        maxTokens: 520
+      });
+      el("genWordsBtn").disabled = false;
+      el("genWordsBtn").textContent = "✦ Generate 5 Words (AI)";
+      const arr = parseJsonLoose(txt);
+      if (Array.isArray(arr) && arr.length) {
+        const clean = arr.slice(0, 5).filter((w) => w && w.word && w.meaning).map((w) => ({
+          word: String(w.word), meaning: String(w.meaning), example: String(w.example || ""), hint: String(w.hint || "")
+        }));
+        if (clean.length) {
+          state.customWords = [...clean, ...state.customWords].slice(0, 25);
+          localStorage.setItem("dt_vocab_saved", JSON.stringify(state.customWords));
+          renderSettingsAll();
+          showToast(`Added ${clean.length} new words!`);
+          return;
+        }
+      }
+      showToast("AI busy — showing built-in word pack!");
+    });
+
+    // 2-Step Reset Progress Modal
+    el("openResetModalBtn").addEventListener("click", () => el("resetModal").classList.remove("hidden"));
+    el("cancelResetBtn").addEventListener("click", () => el("resetModal").classList.add("hidden"));
+    el("confirmResetBtn").addEventListener("click", () => {
+      state.history = [];
+      state.mistakes = [];
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.lastPracticeDate = "";
+      state.todaySeconds = 0;
+      state.favQuotes = [];
+      state.customDd = [];
+      state.customWords = [];
+      state.lastScore = 80;
+      state.lastSub = { fluency: 78, grammar: 76, confidence: 80, vocab: 75 };
+      ["dt_history", "dt_mistakes", "dt_streak", "dt_best_streak", "dt_last_practice_date", "dt_goal", "dt_fav_quotes", "dt_custom_dosdonts", "dt_vocab_saved"].forEach((k) => localStorage.removeItem(k));
+      el("resetModal").classList.add("hidden");
+      renderProgress();
+      renderScoreCardPage();
+      renderSettingsAll();
+      showToast("Progress reset cleanly.");
+    });
+
+    // PWA Install Prompt
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      el("installAppBtn").classList.remove("hidden");
+    });
+    el("installAppBtn").addEventListener("click", async () => {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      await state.deferredInstallPrompt.userChoice;
+      state.deferredInstallPrompt = null;
+      el("installAppBtn").classList.add("hidden");
+    });
+
+    // -------- Entry Screen Boot --------
+    function enterStudio(name, batch) {
+      state.name = name || "Student";
+      state.batch = batch || "TECH POINT";
+      localStorage.setItem("dt_name", state.name);
+      localStorage.setItem("dt_batch", state.batch);
+      el("greetingUser").textContent = state.name;
+      el("entryScreen").classList.add("hidden");
+      el("appShell").classList.remove("hidden");
+      el("aboutVersionTag").textContent = "v" + APP_VERSION;
+      applyVoiceDefaults();
+      initCoachMedia();
+      renderProgress();
+      renderDosDonts();
+      setHeroQuote(OFFLINE_QUOTES[0], "Offline Pack");
+      renderMotivation();
+    }
+    el("startBtn").addEventListener("click", () => enterStudio(el("studentName").value.trim(), el("studentBatch").value.trim()));
+    el("demoBtn").addEventListener("click", () => enterStudio("Pranav", "D.Tech Demo"));
+    if (state.name) enterStudio(state.name, state.batch);
+
+    // -------- PWA Auto-Update Registration --------
+    if ("serviceWorker" in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js", { updateViaCache: "none" })
+          .then((reg) => {
+            reg.update();
+            setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+          })
+          .catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
