@@ -220,11 +220,17 @@
                 </select>
               </div>
               <div class="ctl-row">
-                <label class="ctl-label" for="langHelpSelect">Help</label>
+               <label class="ctl-label" for="langHelpSelect">Help</label>
                 <select id="langHelpSelect" style="flex:1;padding:6px 10px">
                   <option value="hinglish" selected>Hinglish (Easy Hindi + English)</option>
                   <option value="marathi">Marathi Explanation</option>
                   <option value="english">Simple English</option>
+                </select>
+              </div>
+              <div class="ctl-row">
+                <label class="ctl-label" for="voiceSelect">Voice</label>
+                <select id="voiceSelect" style="flex:1;padding:6px 10px">
+                  <option value="">Loading voices...</option>
                 </select>
               </div>
               <div class="row">
@@ -712,23 +718,97 @@
     el("tapPlayVideoBtn").onclick = () => { el("coachIdleVideo").muted = true; el("coachIdleVideo").play().then(() => el("tapPlayVideoBtn").classList.add("hidden")).catch(() => showToast("Check internet connection")); };
     el("coachImg").onerror = () => { if (!COACH_MEDIA[state.coach]?.idleVideo) { el("coachImg").classList.add("hidden"); el("coachFallback").classList.remove("hidden"); } };
 
-    // ---- TTS Voice ----
+  // ---- TTS Voice (fixed for Android + Voice Picker) ----
     let voices = [];
-    if ("speechSynthesis" in window) { voices = speechSynthesis.getVoices() || []; speechSynthesis.onvoiceschanged = () => voices = speechSynthesis.getVoices() || []; }
-    const stopSpeaking = () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); setStageSpeaking(false); el("stageStateText").textContent = "Ready to listen"; el("audioStatus").textContent = "Voice: Ready"; };
-    function speakText(text, lang = "en-IN") {
-      if (!text || !("speechSynthesis" in window)) return;
-      stopSpeaking();
-      const u = new SpeechSynthesisUtterance(text); u.rate = +state.speed || 0.86; u.pitch = 0.96; u.lang = lang;
-      const l = lang.toLowerCase();
-      u.voice = voices.find(v => v.lang.toLowerCase().includes(l) && /male|ravi|prabhat|rishi/i.test(v.name)) || voices.find(v => v.lang.toLowerCase().includes(l)) || voices.find(v => v.lang.toLowerCase().includes("en-in")) || voices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
-      u.onstart = () => { setStageSpeaking(true); el("stageStateText").textContent = "Coach speaking..."; el("audioStatus").textContent = "Voice: Playing"; };
-      u.onend = u.onerror = () => { setStageSpeaking(false); el("stageStateText").textContent = "Ready to listen"; el("audioStatus").textContent = "Voice: Ready"; };
-      setTimeout(() => speechSynthesis.speak(u), 50);
+    let selectedVoiceURI = localStorage.getItem("dt_voice_uri") || "";
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voices = speechSynthesis.getVoices() || [];
+      const sel = el("voiceSelect");
+      if (!sel || !voices.length) return;
+      const sorted = [...voices].sort((a, b) => {
+        const score = (v) => {
+          const l = (v.lang || "").toLowerCase();
+          if (l.includes("en-in")) return 0;
+          if (l.includes("hi-in")) return 1;
+          if (l.startsWith("en")) return 2;
+          return 3;
+        };
+        return score(a) - score(b);
+      });
+      sel.innerHTML = sorted.map(v =>
+        `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)} (${escHtml(v.lang)})</option>`
+      ).join("");
+      if (selectedVoiceURI && sorted.some(v => v.voiceURI === selectedVoiceURI)) {
+        sel.value = selectedVoiceURI;
+      } else {
+        const best = sorted.find(v => v.lang.toLowerCase().includes("en-in") && /male|ravi|prabhat|rishi|ind/i.test(v.name)) || sorted[0];
+        if (best) { sel.value = best.voiceURI; selectedVoiceURI = best.voiceURI; }
+      }
+      sel.onchange = () => {
+        selectedVoiceURI = sel.value;
+        localStorage.setItem("dt_voice_uri", selectedVoiceURI);
+        showToast("Voice updated!");
+      };
     }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      speechSynthesis.onvoiceschanged = populateVoices;
+      setTimeout(populateVoices, 600);
+    }
+
+    const stopSpeaking = () => {
+      if ("speechSynthesis" in window) {
+        try { speechSynthesis.cancel(); } catch {}
+      }
+      setStageSpeaking(false);
+      el("stageStateText").textContent = "Ready to listen";
+      el("audioStatus").textContent = "Voice: Ready";
+    };
+
+    function speakText(text, lang = "en-IN") {
+      if (!text) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("Voice not supported on this browser.");
+        return;
+      }
+      stopSpeaking();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = +state.speed || 0.86;
+      u.pitch = 0.96;
+      u.volume = 1;
+      u.lang = lang;
+
+      if (!voices.length) populateVoices();
+      const chosen = voices.find(v => v.voiceURI === selectedVoiceURI);
+      if (chosen) {
+        u.voice = chosen;
+        u.lang = chosen.lang;
+      } else {
+        const l = lang.toLowerCase();
+        u.voice = voices.find(v => v.lang.toLowerCase().includes(l)) || voices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
+      }
+
+      u.onstart = () => {
+        setStageSpeaking(true);
+        el("stageStateText").textContent = "Coach speaking...";
+        el("audioStatus").textContent = "Voice: Playing";
+      };
+      u.onend = u.onerror = () => {
+        setStageSpeaking(false);
+        el("stageStateText").textContent = "Ready to listen";
+        el("audioStatus").textContent = "Voice: Ready";
+      };
+      setTimeout(() => {
+        try { speechSynthesis.resume(); } catch {}
+        speechSynthesis.speak(u);
+      }, 150);
+    }
+
     el("testVoiceBtn").onclick = () => speakText(`Hello ${state.name || "friend"}! I am Coach Aryan from TECH POINT. Let us practice simple English together.`);
     el("stopVoiceBtn").onclick = stopSpeaking;
-
     // ---- Navigation ----
     function switchTab(t) {
       document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
