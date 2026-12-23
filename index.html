@@ -683,13 +683,18 @@
       const idleV = el("coachIdleVideo"), talkV = el("coachTalkVideo"), pb = el("tapPlayVideoBtn");
       el("coachImg").src = m.poster;
       if (!m.idleVideo) return;
-      idleV.muted = talkV.muted = true; idleV.poster = talkV.poster = m.poster;
+      idleV.muted = talkV.muted = idleV.defaultMuted = talkV.defaultMuted = true;
+      idleV.volume = talkV.volume = 0;
+      idleV.setAttribute("muted", "");
+      talkV.setAttribute("muted", "");
+      idleV.poster = talkV.poster = m.poster;
       bindTrimLoop(idleV, m.idleStart, m.idleEnd, true);
       if (m.talkVideo) bindTrimLoop(talkV, m.talkStart, m.talkEnd, false);
       if (idleV.src !== m.idleVideo) idleV.src = m.idleVideo;
       if (m.talkVideo && talkV.src !== m.talkVideo) talkV.src = m.talkVideo;
       idleV.classList.add("is-active"); talkV.classList.remove("is-active");
       idleV.play().then(() => pb.classList.add("hidden")).catch(() => pb.classList.remove("hidden"));
+  
     }
     function setStageSpeaking(on) {
       el("coachStage").classList.toggle("speaking", on);
