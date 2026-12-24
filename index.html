@@ -759,7 +759,13 @@
       setTimeout(populateVoices, 600);
     }
 
+    let coachAudio = null;
+
     const stopSpeaking = () => {
+      if (coachAudio) {
+        try { coachAudio.pause(); coachAudio.currentTime = 0; } catch {}
+        coachAudio = null;
+      }
       if ("speechSynthesis" in window) {
         try { speechSynthesis.cancel(); } catch {}
       }
@@ -768,33 +774,20 @@
       el("audioStatus").textContent = "Voice: Ready";
     };
 
-    function speakText(text, lang = "en-IN") {
-      if (!text) return;
-      if (!("speechSynthesis" in window)) {
-        showToast("Voice not supported on this browser.");
-        return;
-      }
-      stopSpeaking();
+    function fallbackBrowserTTS(text, lang = "en-IN") {
+      if (!("speechSynthesis" in window)) return;
       const u = new SpeechSynthesisUtterance(text);
       u.rate = +state.speed || 0.86;
       u.pitch = 0.96;
       u.volume = 1;
       u.lang = lang;
-
       if (!voices.length) populateVoices();
       const chosen = voices.find(v => v.voiceURI === selectedVoiceURI);
-      if (chosen) {
-        u.voice = chosen;
-        u.lang = chosen.lang;
-      } else {
-        const l = lang.toLowerCase();
-        u.voice = voices.find(v => v.lang.toLowerCase().includes(l)) || voices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
-      }
-
+      if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
       u.onstart = () => {
         setStageSpeaking(true);
         el("stageStateText").textContent = "Coach speaking...";
-        el("audioStatus").textContent = "Voice: Playing";
+        el("audioStatus").textContent = "Voice: Device TTS";
       };
       u.onend = u.onerror = () => {
         setStageSpeaking(false);
@@ -805,6 +798,50 @@
         try { speechSynthesis.resume(); } catch {}
         speechSynthesis.speak(u);
       }, 150);
+    }
+
+    async function speakText(text, lang = "en-IN") {
+      if (!text) return;
+      stopSpeaking();
+      el("audioStatus").textContent = "Voice: Loading...";
+      el("stageStateText").textContent = "Preparing voice...";
+
+      try {
+        const res = await fetch("/.netlify/functions/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text,
+            lang,
+            pace: Math.max(0.8, Math.min(1.15, +state.speed || 0.92))
+          })
+        });
+        if (!res.ok) throw new Error("TTS API error");
+        const data = await res.json();
+        if (!data?.audioBase64) throw new Error("No audio");
+
+        const audio = new Audio("data:audio/wav;base64," + data.audioBase64);
+        coachAudio = audio;
+        audio.onplay = () => {
+          setStageSpeaking(true);
+          el("stageStateText").textContent = "Coach speaking...";
+          el("audioStatus").textContent = "Voice: Sarvam AI";
+        };
+        audio.onended = () => {
+          coachAudio = null;
+          setStageSpeaking(false);
+          el("stageStateText").textContent = "Ready to listen";
+          el("audioStatus").textContent = "Voice: Ready";
+        };
+        audio.onerror = () => {
+          coachAudio = null;
+          fallbackBrowserTTS(text, lang);
+        };
+        await audio.play();
+      } catch {
+        // Automatic fallback to device voice if credits finish or offline
+        fallbackBrowserTTS(text, lang);
+      }
     }
 
     el("testVoiceBtn").onclick = () => speakText(`Hello ${state.name || "friend"}! I am Coach Aryan from TECH POINT. Let us practice simple English together.`);
