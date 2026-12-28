@@ -2,195 +2,337 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>D.Tech AI Coach — TECH POINT</title>
   <meta name="theme-color" content="#0B2545" />
   <link rel="manifest" href="manifest.json" />
   <style>
-    :root{--white:#fff;--ice:#F1F7FC;--ice-2:#E6F2FA;--sky:#0EA5E9;--sky-dark:#0284C7;--navy:#0B2545;--navy-2:#14365D;--text:#102A43;--muted:#526D82;--border:#D5E6F5;--ok:#0F9D58;--ok-bg:#ECFDF5;--ok-bd:#A7F3D0;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FDE68A;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FECACA;--radius:16px;--shadow:0 10px 28px rgba(11,37,69,.08)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:linear-gradient(180deg,var(--ice) 0%,var(--white) 45%,var(--ice-2) 100%);color:var(--text);min-height:100vh;line-height:1.45;padding-bottom:36px}
-    .wrap{max-width:1120px;margin:0 auto;padding:12px 12px 24px}
-    .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px}
-    .hidden{display:none!important}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand-title{font-weight:800;color:var(--navy);font-size:1.02rem;letter-spacing:.2px}
-    .brand-sub{font-size:.7rem;color:var(--sky-dark);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-    .header-actions,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .between{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-    .nav-wrap{position:sticky;top:8px;z-index:30;margin-bottom:12px}
-    .app-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:15px;padding:5px;box-shadow:0 8px 22px rgba(11,37,69,.1)}
-    .nav-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px;border-radius:11px;border:none;background:transparent;color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
-    .nav-tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .nav-tab.active{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(11,37,69,.22)}
-    button,.btn{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:9px 14px;font-weight:700;font-size:.87rem;transition:.12s}
-    button:active{transform:scale(.97)} button:disabled{opacity:.6;cursor:not-allowed}
-    .btn-primary{background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:#fff}
-    .btn-navy{background:var(--navy);color:#fff}
-    .btn-soft{background:var(--ice-2);color:var(--navy);border:1px solid var(--border)}
-    .btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--border)}
-    .btn-danger{background:var(--err-bg);color:var(--err);border:1px solid var(--err-bd)}
-    .btn-wa{background:#16A34A;color:#fff}
-    .btn-sm{padding:6px 10px;font-size:.77rem;border-radius:9px}
-    .btn-xs{padding:4px 8px;font-size:.72rem;border-radius:8px}
-    input,select,textarea{font:inherit;width:100%;border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:var(--white);color:var(--text);outline:none}
-    input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.16)}
-    .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--ice-2);color:var(--navy);border:1px solid var(--border)}
-    .pill-live{background:var(--ok-bg);color:#065F46;border-color:var(--ok-bd)}
-    .pill-warn{background:var(--warn-bg);color:#92400E;border-color:var(--warn-bd)}
-    .pill-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .pill-sky{background:var(--sky);color:#fff;border-color:var(--sky)}
-    .entry{max-width:480px;margin:20px auto;text-align:center;padding:26px 20px}
-    .entry h1{color:var(--navy);font-size:1.5rem;margin:12px 0 6px}
-    .entry p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-    .field{text-align:left;margin-bottom:11px}
-    .field label{display:block;font-size:.77rem;font-weight:700;color:var(--navy);margin-bottom:4px}
-    .entry-actions{display:grid;gap:8px;margin-top:14px}
-    .credit-badge{display:inline-block;margin-top:16px;padding:6px 12px;background:var(--ice);border:1px solid var(--border);border-radius:999px;font-size:.71rem;color:var(--navy-2);font-weight:600}
-    .grid{display:grid;grid-template-columns:350px 1fr;gap:14px;align-items:start}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}}
-    .coach-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-    .coach-tab{background:var(--ice);color:var(--navy);border:1px solid var(--border);padding:8px;border-radius:12px;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;gap:6px}
-    .coach-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .soon-tag{font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--warn-bg);color:#92400E;border:1px solid var(--warn-bd)}
-    .stage{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--ice-2),#D7ECFA);aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center;border:2px solid var(--border)}
-    .stage-ring{position:absolute;inset:8px;border-radius:14px;border:2px solid transparent;pointer-events:none;z-index:4;transition:.2s}
-    .stage.speaking .stage-ring{border-color:var(--sky);box-shadow:0 0 0 4px rgba(14,165,233,.22),inset 0 0 24px rgba(14,165,233,.2);animation:pulseRing 1.1s infinite}
-    .stage.listening .stage-ring{border-color:var(--ok);box-shadow:0 0 0 4px rgba(15,157,88,.2)}
-    .coach-img,.coach-video{width:100%;height:100%;object-fit:cover;object-position:top center}
-    .coach-img{position:relative;z-index:1}
-    .coach-video{position:absolute;inset:0;z-index:2;background:transparent;opacity:0;pointer-events:none;transition:opacity .18s ease}
-    .coach-video.is-active.is-ready{opacity:1}
-    #coachTalkVideo{z-index:3}
-    .coach-fallback{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);gap:8px}
-    .initials{width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;font-size:1.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-    .play-fallback-btn{position:absolute;top:10px;right:10px;z-index:6;background:rgba(11,37,69,.88);color:#fff;font-size:.74rem;padding:6px 11px;border-radius:999px;border:1px solid rgba(125,211,252,.45)}
-    .stage-status{position:absolute;left:8px;right:8px;bottom:6px;z-index:5;background:rgba(11,37,69,.85);color:#fff;backdrop-filter:blur(6px);padding:5px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;font-size:.72rem}
-    .eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
-    .eq span{width:3px;height:4px;background:#7DD3FC;border-radius:3px}
-    .stage.speaking .eq span:nth-child(1){animation:bar .5s infinite alternate}
-    .stage.speaking .eq span:nth-child(2){animation:bar .38s .1s infinite alternate}
-    .stage.speaking .eq span:nth-child(3){animation:bar .55s .05s infinite alternate}
-    .stage.speaking .eq span:nth-child(4){animation:bar .42s .15s infinite alternate}
-    .stage.listening .eq span{background:#6EE7B7;animation:bar .6s infinite alternate}
-    @keyframes pulseRing{0%,100%{opacity:1}50%{opacity:.55}}
-    @keyframes bar{0%{height:4px}100%{height:14px}}
-    .voice-controls{display:grid;gap:8px;margin-top:10px}
-    .ctl-row{display:flex;gap:8px;align-items:center}
-    .ctl-label{font-size:.75rem;font-weight:700;color:var(--navy);min-width:46px}
-    .chip-row,.subtab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
-    .chip{background:var(--ice);color:var(--navy);border:1px solid var(--border);padding:6px 11px;border-radius:999px;font-size:.77rem;font-weight:700}
-    .chip.active{background:var(--sky);color:#fff;border-color:var(--sky)}
-    .topic-box{background:var(--ice);border:1px solid var(--border);border-left:4px solid var(--sky);border-radius:12px;padding:12px;margin-bottom:11px}
-    .topic-label{font-size:.69rem;font-weight:800;color:var(--sky-dark);text-transform:uppercase;letter-spacing:.5px}
-    .topic-text{font-size:.95rem;font-weight:700;color:var(--navy);margin-top:3px}
-    .challenge-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
-    .challenge-card h4{font-size:.7rem;color:#7DD3FC;text-transform:uppercase;letter-spacing:.6px}
-    .challenge-text{font-size:.9rem;font-weight:700;margin:4px 0 8px}
-    .wave-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:9px 15px;border-radius:999px;font-weight:700}
-    .wave-btn.active{background:linear-gradient(135deg,var(--ok),#0B8043)}
-    .wave-orb{width:10px;height:10px;border-radius:50%;background:#7DD3FC;box-shadow:0 0 0 4px rgba(125,211,252,.28)}
-    .wave-btn.active .wave-orb{background:#fff;animation:pulseRing .9s infinite}
-    .fb-grid{display:grid;gap:10px;margin-top:12px}
-    .fb-box{background:var(--ice);border:1px solid var(--border);border-radius:12px;padding:12px}
-    .fb-box h4{font-size:.74rem;text-transform:uppercase;color:var(--sky-dark);letter-spacing:.4px;margin-bottom:4px}
-    .fb-main{font-size:.95rem;font-weight:700;color:var(--navy)}
-    .fb-note{font-size:.84rem;color:var(--text);margin-top:4px}
-    .score-big{font-size:1.7rem;font-weight:800;color:var(--navy)}
-    .mistake-item{padding:8px 10px;background:var(--white);border:1px solid var(--border);border-radius:10px;font-size:.82rem;margin-top:6px}
-    .section-head{margin-bottom:12px}
-    .section-head h2{color:var(--navy);font-size:1.18rem;font-weight:800}
-    .section-head p{color:var(--muted);font-size:.84rem;margin-top:2px}
-    .dd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-    .dd-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px;box-shadow:0 4px 14px rgba(11,37,69,.05);display:flex;flex-direction:column;gap:8px}
-    .dd-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    @media(max-width:480px){.dd-split{grid-template-columns:1fr}}
-    .dd-dont{background:var(--err-bg);border:1px solid var(--err-bd);border-radius:10px;padding:9px;font-size:.82rem}
-    .dd-do{background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:10px;padding:9px;font-size:.82rem}
-    .dd-tag{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
-    .dd-dont .dd-tag{color:var(--err)} .dd-do .dd-tag{color:var(--ok)}
-    .yt-slot{aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:6px}
-    .yt-slot iframe{width:100%;height:100%;border:0}
-    .quote-hero{background:linear-gradient(135deg,#0B2545 0%,#14365D 65%,#0284C7 100%);color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px;box-shadow:0 12px 28px rgba(11,37,69,.18)}
-    .quote-hero-text{font-size:1.18rem;font-weight:800;line-height:1.45;margin:12px 0 10px}
-    .quote-hero-tip{font-size:.85rem;color:#BAE6FD;margin-bottom:14px}
-    .quote-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
-    .quote-item{background:var(--ice);border:1px solid var(--border);border-radius:13px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-    .score-layout{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
-    @media(max-width:860px){.score-layout{grid-template-columns:1fr}}
-    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0 14px}
-    @media(min-width:560px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
-    .stat-box{background:var(--ice);border:1px solid var(--border);border-radius:13px;padding:11px;text-align:center}
-    .stat-num{font-size:1.45rem;font-weight:800;color:var(--navy)}
-    .stat-lbl{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-    .bar-row{margin-bottom:11px}
-    .bar-track,.goal-bar{height:10px;background:var(--ice-2);border-radius:999px;overflow:hidden;margin-top:4px;border:1px solid var(--border)}
-    .bar-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--navy));border-radius:999px;transition:.35s}
-    .goal-fill{height:100%;background:linear-gradient(90deg,var(--ok),#34D399);border-radius:999px;transition:.3s}
-    .canvas-preview{width:100%;max-width:340px;height:auto;border-radius:14px;border:2px solid var(--border);box-shadow:var(--shadow);display:block;margin:0 auto}
-    .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media(max-width:760px){.settings-grid{grid-template-columns:1fr}}
-    .word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px;margin-top:10px}
-    .word-card{background:var(--ice);border:1px solid var(--border);border-radius:12px;padding:11px}
-    .word-card b{color:var(--navy);font-size:.94rem}
-    .grammar-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:.82rem}
-    .grammar-row:last-child{border-bottom:none}
-    .history-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--ice);border:1px solid var(--border);border-radius:10px;font-size:.82rem;margin-top:6px}
-    .modal-bg{position:fixed;inset:0;background:rgba(11,37,69,.52);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
-    .modal{background:#fff;border-radius:18px;width:100%;max-width:420px;padding:20px;box-shadow:0 20px 50px rgba(11,37,69,.28);max-height:90vh;overflow:auto}
-    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:70;box-shadow:0 10px 24px rgba(11,37,69,.28);max-width:92vw;text-align:center}
-    .footer{text-align:center;font-size:.73rem;color:var(--muted);padding:16px 0 8px}
-    .tp-logo{position:relative;display:inline-block;flex-shrink:0;width:40px;height:40px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--border)}
-    .tp-logo-lg{width:64px;height:64px;border-radius:16px}
-    .tp-logo img{position:absolute;width:225%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-35.5%);display:block}
+    :root {
+      --white: rgba(255, 255, 255, 0.84);
+      --solid: #FFFFFF;
+      --ice: #F2F6FC;
+      --ice-2: #E6EFFA;
+      --sky: #007AFF;
+      --sky-2: #38BDF8;
+      --sky-dark: #0055D4;
+      --navy: #0B192C;
+      --navy-2: #162E4D;
+      --text: #0F172A;
+      --muted: #5A6B82;
+      --border: rgba(15, 23, 42, 0.08);
+      --glass-bd: rgba(255, 255, 255, 0.72);
+      --ok: #10B981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-bd: rgba(16, 185, 129, 0.3);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-bd: rgba(245, 158, 11, 0.3);
+      --err: #EF4444;
+      --err-bg: rgba(239, 68, 68, 0.10);
+      --err-bd: rgba(239, 68, 68, 0.25);
+      --radius: 22px;
+      --shadow: 0 12px 36px rgba(11, 25, 44, 0.07), 0 1px 2px rgba(11, 25, 44, 0.04);
+      --shadow-sm: 0 4px 14px rgba(11, 25, 44, 0.06);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ---- Dark Mode Theme ---- */
     body.dark {
-      --white: #112240;
-      --ice: #0A192F;
-      --ice-2: #172A45;
-      --navy: #E6F1FF;
-      --navy-2: #1D3557;
+      --white: rgba(19, 32, 56, 0.78);
+      --solid: #132038;
+      --ice: #0B1426;
+      --ice-2: #182845;
+      --sky: #38BDF8;
+      --sky-2: #0EA5E9;
+      --sky-dark: #0284C7;
+      --navy: #F1F5F9;
+      --navy-2: #1E3A5F;
       --text: #E2E8F0;
       --muted: #94A3B8;
-      --border: #233554;
-      --shadow: 0 10px 28px rgba(0,0,0,.4);
+      --border: rgba(255, 255, 255, 0.10);
+      --glass-bd: rgba(255, 255, 255, 0.08);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(0, 122, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.10), transparent 48%),
+        linear-gradient(180deg, #F4F7FC 0%, #EAF1FA 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.48;
+      padding-bottom: 42px;
+      transition: background 0.35s var(--ease), color 0.3s var(--ease);
+    }
+
     body.dark {
-      background: linear-gradient(180deg, #071324 0%, #0A192F 50%, #112240 100%);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 20%, rgba(99, 102, 241, 0.13), transparent 42%),
+        linear-gradient(180deg, #060D1A 0%, #0B1426 55%, #0F1D35 100%);
+      background-attachment: fixed;
     }
-    body.dark .app-nav {
-      background: rgba(17, 34, 64, 0.94);
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 14px 28px; }
+
+    .card {
+      background: var(--white);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-bd);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.3s var(--ease);
     }
-    body.dark .nav-tab.active,
-    body.dark .coach-tab.active,
-    body.dark .btn-navy,
-    body.dark .pill-navy {
-      background: #0EA5E9;
-      color: #071324;
-      border-color: #0EA5E9;
+
+    .hidden { display: none !important; }
+
+    /* Smooth Tab & Entry Animations */
+    .tab-view { animation: iosSlideUp 0.36s var(--ease) both; }
+    @keyframes iosSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    body.dark input,
-    body.dark select,
-    body.dark textarea {
-      background: #0A192F;
-      color: #E2E8F0;
-      border-color: #233554;
+    @keyframes iosPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    body.dark .stage-status {
-      background: rgba(7, 19, 36, 0.88);
+
+    /* Glass Topbar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--white);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-bd);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      animation: iosSlideUp 0.4s var(--ease) both;
     }
-    body.dark .modal {
-      background: #112240;
-      color: #E2E8F0;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-title { font-weight: 800; color: var(--navy); font-size: 1.04rem; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 0.68rem; color: var(--sky); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; }
+    .header-actions, .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+    /* Floating iOS Segmented Nav */
+    .nav-wrap { position: sticky; top: 10px; z-index: 30; margin-bottom: 14px; }
+    .app-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      background: var(--white);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-bd);
+      border-radius: 20px; padding: 5px;
+      box-shadow: 0 10px 30px rgba(11, 25, 44, 0.12);
     }
-    
+    .nav-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 8px 4px; border-radius: 15px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      transition: all 0.24s var(--ease); white-space: nowrap;
+    }
+    .nav-tab svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.24s var(--ease); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.32);
+    }
+    .nav-tab.active svg { transform: translateY(-1px) scale(1.06); }
+    body.dark .nav-tab.active { color: #061325; box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32); }
+
+    /* Tactile iOS Buttons */
+    button, .btn {
+      font: inherit; cursor: pointer; border: none; border-radius: 14px;
+      padding: 10px 15px; font-weight: 700; font-size: 0.87rem;
+      transition: transform 0.16s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), opacity 0.2s;
+    }
+    button:active { transform: scale(0.95); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 8px 22px rgba(0, 122, 255, 0.38); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); }
+    body.dark .btn-navy { background: var(--sky); color: #061325; }
+    .btn-soft { background: var(--ice-2); color: var(--navy); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bd); }
+    .btn-wa { background: linear-gradient(135deg, #22C55E, #16A34A); color: #fff; box-shadow: 0 6px 14px rgba(22, 163, 74, 0.25); }
+    .btn-sm { padding: 7px 12px; font-size: 0.77rem; border-radius: 11px; }
+    .btn-xs { padding: 5px 9px; font-size: 0.72rem; border-radius: 9px; }
+
+    /* Inputs */
+    input, select, textarea {
+      font: inherit; width: 100%; border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 13px; background: var(--solid); color: var(--text); outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+    }
+    body.dark input, body.dark select, body.dark textarea { background: rgba(11, 20, 38, 0.85); color: #E2E8F0; border-color: rgba(255, 255, 255, 0.12); }
+    input:focus, select:focus, textarea:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15); }
+
+    /* Pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: var(--ice-2); color: var(--navy); border: 1px solid var(--border);
+      transition: all 0.2s var(--ease);
+    }
+    .pill-live { background: var(--ok-bg); color: #059669; border-color: var(--ok-bd); }
+    body.dark .pill-live { color: #34D399; }
+    .pill-warn { background: var(--warn-bg); color: #B45309; border-color: var(--warn-bd); }
+    body.dark .pill-warn { color: #FBBF24; }
+    .pill-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    body.dark .pill-navy { background: var(--sky); color: #061325; border-color: var(--sky); }
+    .pill-sky { background: linear-gradient(135deg, var(--sky), var(--sky-dark)); color: #fff; border: none; }
+
+    /* Entry / Auth Card */
+    .entry { max-width: 460px; margin: 28px auto; text-align: center; padding: 30px 24px; animation: iosPop 0.45s var(--ease) both; }
+    .entry h1 { color: var(--navy); font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px; margin: 14px 0 6px; }
+    .entry p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .entry-actions { display: grid; gap: 9px; margin-top: 16px; }
+    .credit-badge { display: inline-block; margin-top: 18px; padding: 6px 12px; background: var(--ice-2); border: 1px solid var(--border); border-radius: 999px; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+
+    /* Coach Grid & Stage */
+    .grid { display: grid; grid-template-columns: 350px 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .coach-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; background: var(--ice-2); padding: 4px; border-radius: 14px; border: 1px solid var(--border); }
+    .coach-tab { background: transparent; color: var(--muted); padding: 8px; border-radius: 11px; font-weight: 700; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .coach-tab.active { background: var(--solid); color: var(--navy); box-shadow: var(--shadow-sm); }
+    body.dark .coach-tab.active { background: var(--navy-2); color: #fff; }
+    .soon-tag { font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-bd); }
+
+    .stage {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(160deg, var(--ice-2), #D7ECFA);
+      aspect-ratio: 16/9; width: 100%; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .stage-ring { position: absolute; inset: 8px; border-radius: 15px; border: 2px solid transparent; pointer-events: none; z-index: 4; transition: 0.25s var(--ease); }
+    .stage.speaking .stage-ring { border-color: var(--sky-2); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.22); animation: pulseRing 1.1s infinite; }
+    .stage.listening .stage-ring { border-color: var(--ok); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.24); }
+    .coach-img, .coach-video { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .coach-img { position: relative; z-index: 1; }
+    .coach-video { position: absolute; inset: 0; z-index: 2; background: transparent; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .coach-video.is-active.is-ready { opacity: 1; }
+    #coachTalkVideo { z-index: 3; }
+    .coach-fallback { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--navy); gap: 8px; }
+    .initials { width: 84px; height: 84px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .play-fallback-btn { position: absolute; top: 10px; right: 10px; z-index: 6; background: rgba(11, 25, 44, 0.82); backdrop-filter: blur(8px); color: #fff; font-size: 0.74rem; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .stage-status { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 5; background: rgba(11, 25, 44, 0.78); color: #fff; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 6px 12px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 600; }
+    .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+    .eq span { width: 3px; height: 4px; background: #7DD3FC; border-radius: 3px; }
+    .stage.speaking .eq span:nth-child(1) { animation: bar 0.5s infinite alternate; }
+    .stage.speaking .eq span:nth-child(2) { animation: bar 0.38s 0.1s infinite alternate; }
+    .stage.speaking .eq span:nth-child(3) { animation: bar 0.55s 0.05s infinite alternate; }
+    .stage.speaking .eq span:nth-child(4) { animation: bar 0.42s 0.15s infinite alternate; }
+    .stage.listening .eq span { background: #6EE7B7; animation: bar 0.6s infinite alternate; }
+    @keyframes pulseRing { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes bar { 0% { height: 4px; } 100% { height: 14px; } }
+
+    .voice-controls { display: grid; gap: 9px; margin-top: 12px; }
+    .ctl-row { display: flex; gap: 8px; align-items: center; }
+    .ctl-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); min-width: 46px; }
+    .chip-row, .subtab-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { background: var(--ice-2); color: var(--navy); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; transition: all 0.2s var(--ease); }
+    .chip.active { background: linear-gradient(135deg, var(--sky), var(--sky-dark)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(0, 122, 255, 0.26); }
+    body.dark .chip.active { color: #061325; }
+
+    .topic-box { background: var(--ice-2); border: 1px solid var(--border); border-left: 4px solid var(--sky); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+    .topic-label { font-size: 0.68rem; font-weight: 800; color: var(--sky); text-transform: uppercase; letter-spacing: 0.6px; }
+    .topic-text { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-top: 3px; }
+    .challenge-card { background: linear-gradient(135deg, #0B192C 0%, #163A63 100%); color: #fff; border-radius: 18px; padding: 14px 16px; margin-top: 14px; box-shadow: 0 10px 24px rgba(11, 25, 44, 0.22); }
+    .challenge-card h4 { font-size: 0.69rem; color: #7DD3FC; text-transform: uppercase; letter-spacing: 0.6px; }
+    .challenge-text { font-size: 0.92rem; font-weight: 700; margin: 5px 0 10px; }
+
+    .wave-btn { display: inline-flex; align-items: center; gap: 9px; background: linear-gradient(135deg, #0B192C, #1D3557); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; box-shadow: var(--shadow-sm); }
+    body.dark .wave-btn { background: linear-gradient(135deg, var(--sky), var(--sky-dark)); color: #061325; }
+    .wave-btn.active { background: linear-gradient(135deg, #10B981, #059669); color: #fff; }
+    .wave-orb { width: 10px; height: 10px; border-radius: 50%; background: #7DD3FC; box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.28); }
+    .wave-btn.active .wave-orb { background: #fff; animation: pulseRing 0.9s infinite; }
+
+    .fb-grid { display: grid; gap: 10px; margin-top: 12px; animation: iosSlideUp 0.3s var(--ease) both; }
+    .fb-box { background: var(--ice-2); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
+    .fb-box h4 { font-size: 0.72rem; text-transform: uppercase; color: var(--sky); letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fb-main { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .fb-note { font-size: 0.84rem; color: var(--text); margin-top: 4px; }
+    .score-big { font-size: 1.85rem; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
+    .mistake-item { padding: 9px 11px; background: var(--solid); border: 1px solid var(--border); border-radius: 12px; font-size: 0.82rem; margin-top: 6px; }
+    body.dark .mistake-item { background: rgba(11, 20, 38, 0.6); }
+
+    .section-head { margin-bottom: 14px; }
+    .section-head h2 { color: var(--navy); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.3px; }
+    .section-head p { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+
+    .dd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .dd-card { background: var(--solid); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 9px; transition: transform 0.2s var(--ease); }
+    .dd-card:hover { transform: translateY(-2px); }
+    body.dark .dd-card { background: rgba(19, 32, 56, 0.9); }
+    .dd-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .dd-split { grid-template-columns: 1fr; } }
+    .dd-dont { background: var(--err-bg); border: 1px solid var(--err-bd); border-radius: 12px; padding: 10px; font-size: 0.82rem; }
+    .dd-do { background: var(--ok-bg); border: 1px solid var(--ok-bd); border-radius: 12px; padding: 10px; font-size: 0.82rem; }
+    .dd-tag { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+    .dd-dont .dd-tag { color: var(--err); } .dd-do .dd-tag { color: var(--ok); }
+    .yt-slot { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 6px; }
+    .yt-slot iframe { width: 100%; height: 100%; border: 0; }
+
+    .quote-hero { background: linear-gradient(135deg, #0B192C 0%, #163A63 60%, #007AFF 100%); color: #fff; border-radius: 22px; padding: 24px 20px; margin-bottom: 14px; box-shadow: 0 14px 32px rgba(0, 122, 255, 0.22); }
+    .quote-hero-text { font-size: 1.2rem; font-weight: 800; line-height: 1.45; margin: 14px 0 10px; letter-spacing: -0.2px; }
+    .quote-hero-tip { font-size: 0.85rem; color: #BAE6FD; margin-bottom: 16px; }
+    .quote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+    .quote-item { background: var(--ice-2); border: 1px solid var(--border); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; transition: transform 0.2s var(--ease); }
+    .quote-item:hover { transform: translateY(-2px); }
+
+    .score-layout { display: grid; grid-template-columns: 1fr 340px; gap: 14px; align-items: start; }
+    @media (max-width: 860px) { .score-layout { grid-template-columns: 1fr; } }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 14px; }
+    @media (min-width: 560px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box { background: var(--ice-2); border: 1px solid var(--border); border-radius: 16px; padding: 13px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+    .stat-lbl { font-size: 0.69rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-track, .goal-bar { height: 10px; background: var(--solid); border-radius: 999px; overflow: hidden; margin-top: 5px; border: 1px solid var(--border); }
+    body.dark .bar-track, body.dark .goal-bar { background: rgba(11, 20, 38, 0.7); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--sky-2), var(--sky)); border-radius: 999px; transition: width 0.55s var(--ease); }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 999px; transition: width 0.5s var(--ease); }
+    .canvas-preview { width: 100%; max-width: 340px; height: auto; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); display: block; margin: 0 auto; }
+
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .settings-grid { grid-template-columns: 1fr; } }
+    .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .word-card { background: var(--solid); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    body.dark .word-card { background: rgba(11, 20, 38, 0.65); }
+    .word-card b { color: var(--navy); font-size: 0.94rem; }
+    .grammar-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .grammar-row:last-child { border-bottom: none; }
+    .history-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: var(--solid); border: 1px solid var(--border); border-radius: 12px; font-size: 0.82rem; margin-top: 6px; }
+    body.dark .history-row { background: rgba(11, 20, 38, 0.65); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(6, 13, 26, 0.52); backdrop-filter: blur(8px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; animation: iosPop 0.25s var(--ease) both; }
+    .modal { background: var(--solid); border: 1px solid var(--border); border-radius: 24px; width: 100%; max-width: 420px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32); max-height: 90vh; overflow: auto; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(11, 25, 44, 0.92); backdrop-filter: blur(12px); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; z-index: 70; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); max-width: 92vw; text-align: center; animation: iosPop 0.25s var(--ease) both; }
+    .footer { text-align: center; font-size: 0.72rem; color: var(--muted); padding: 18px 0 8px; }
+
+    .tp-logo { position: relative; display: inline-block; flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px; overflow: hidden; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .tp-logo-lg { width: 68px; height: 68px; border-radius: 18px; }
+    .tp-logo img { position: absolute; width: 225%; height: auto; max-width: none; left: 50%; top: 50%; transform: translate(-50%, -35.5%); display: block; }
   </style>
-  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="wrap">
@@ -241,6 +383,7 @@
       </div>
       <div class="credit-badge">D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali</div>
     </section>
+
     <main id="appShell" class="hidden">
       <div class="nav-wrap">
         <nav class="app-nav" aria-label="Primary Navigation">
@@ -276,15 +419,15 @@
               </div>
               <div class="ctl-row">
                 <label class="ctl-label" for="speedSelect">Speed</label>
-                <select id="speedSelect" style="flex:1;padding:6px 10px">
+                <select id="speedSelect" style="flex:1;padding:7px 10px">
                   <option value="0.75">Slow (0.75x)</option>
-                  <option value="0.86" selected>Clear (0.86x) — Recommended</option>
-                  <option value="1">Normal (1.0x)</option>
+                  <option value="0.86">Clear (0.86x)</option>
+                  <option value="1" selected>Normal (1.0x) — Recommended</option>
                 </select>
               </div>
               <div class="ctl-row">
-               <label class="ctl-label" for="langHelpSelect">Help</label>
-                <select id="langHelpSelect" style="flex:1;padding:6px 10px">
+                <label class="ctl-label" for="langHelpSelect">Help</label>
+                <select id="langHelpSelect" style="flex:1;padding:7px 10px">
                   <option value="hinglish" selected>Hinglish (Easy Hindi + English)</option>
                   <option value="marathi">Marathi Explanation</option>
                   <option value="english">Simple English</option>
@@ -292,7 +435,7 @@
               </div>
               <div class="ctl-row">
                 <label class="ctl-label" for="voiceSelect">Voice</label>
-                <select id="voiceSelect" style="flex:1;padding:6px 10px">
+                <select id="voiceSelect" style="flex:1;padding:7px 10px">
                   <option value="">Loading voices...</option>
                 </select>
               </div>
@@ -332,7 +475,7 @@
               <button class="btn-soft btn-sm" id="clearInputBtn">Clear</button>
               <button class="btn-ghost btn-sm" id="toggleRescueBtn">Adaklas Tar?</button>
             </div>
-            <div id="rescueBar" class="fb-box hidden" style="margin-bottom:10px;background:var(--ice-2)">
+            <div id="rescueBar" class="fb-box hidden" style="margin-bottom:10px">
               <h4>Adaklas Tar? — Marathi / Hindi Word Helper</h4>
               <div class="row" style="margin-top:6px">
                 <input id="rescueInput" type="text" placeholder="e.g. aatmvishwas, samasya, madad, tayari, yash" style="flex:1" />
@@ -341,7 +484,7 @@
               <div id="rescueOut" class="fb-note"></div>
             </div>
             <textarea id="answerInput" rows="3" placeholder="Speak or type your answer in simple English (or Hindi/Marathi)..."></textarea>
-            <div class="between" style="margin-top:8px">
+            <div class="between" style="margin-top:10px">
               <button class="btn-primary" id="checkBtn">Check My English & Reply</button>
               <div class="row">
                 <button class="btn-soft btn-sm" id="toneToggleBtn">Style: Polite</button>
@@ -366,7 +509,7 @@
               <div class="row">
                 <button class="btn-primary btn-sm" id="startChallengeBtn">▶ Start 30s Timer</button>
                 <button class="btn-soft btn-sm" id="nextChallengeBtn">Next Topic</button>
-                <button class="btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)" id="useChallengeBtn">Use in Box</button>
+                <button class="btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.32)" id="useChallengeBtn">Use in Box</button>
               </div>
             </div>
             <div class="fb-box" style="margin-top:12px">
@@ -382,7 +525,7 @@
         <div class="card">
           <div class="section-head between">
             <div><h2>Communication Do's & Don'ts</h2><p>Quick interview and everyday speaking fixes.</p></div>
-            <span class="pill pill-navy" id="ddCountPill">15 cards</span>
+            <span class="pill pill-navy" id="ddCountPill">10 cards</span>
           </div>
           <div class="chip-row" id="ddFilterRow">
             <button class="chip active" data-cat="All">All</button>
@@ -393,7 +536,7 @@
             <button class="chip" data-cat="IT Interview">IT Interview</button>
           </div>
           <div id="ddVideoWrap" class="fb-box hidden" style="margin-bottom:12px"><h4>Coach Aryan Video Demo — Self Intro</h4><div class="dd-split" id="ddVideoGrid"></div></div>
-          <div class="fb-box" style="margin-bottom:14px;background:var(--ice-2)">
+          <div class="fb-box" style="margin-bottom:14px">
             <h4>Ask AI for More Do's & Don'ts</h4>
             <div class="row" style="margin-top:6px">
               <input id="ddTopicInput" type="text" placeholder="e.g. HR salary question, Zoom call..." style="flex:1;min-width:190px" />
@@ -421,7 +564,7 @@
             <button class="chip" data-mcat="Student Stories">Student Stories</button>
           </div>
           <div class="row" style="margin-bottom:12px">
-            <select id="motLangSelect" style="width:auto;padding:6px 10px"><option value="english" selected>English</option><option value="hinglish">Hinglish</option><option value="marathi">Marathi</option></select>
+            <select id="motLangSelect" style="width:auto;padding:7px 10px"><option value="english" selected>English</option><option value="hinglish">Hinglish</option><option value="marathi">Marathi</option></select>
             <button class="btn-primary btn-sm" id="genMotBtn">✦ Generate New (AI)</button>
             <button class="btn-soft btn-sm" id="nextOfflineMotBtn">Next Quote</button>
           </div>
@@ -436,7 +579,7 @@
               <button class="btn-wa btn-sm" id="heroWaBtn">WhatsApp</button>
             </div>
           </div>
-          <div class="fb-box" style="margin-bottom:14px;background:var(--ice-2)">
+          <div class="fb-box" style="margin-bottom:14px">
             <h4>Instant Coach Pep Talk</h4>
             <div class="row" style="margin-top:6px">
               <input id="pepInput" type="text" placeholder="e.g. Nervous before my IT interview..." style="flex:1;min-width:190px" />
@@ -517,20 +660,19 @@
                 <div class="goal-bar"><div class="goal-fill" id="stGoalFill" style="width:0%"></div></div>
               </div>
             </div>
-            <div class="fb-box" style="margin-top:12px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:none">
+            <div class="fb-box" style="margin-top:12px;background:linear-gradient(135deg,#0B192C,#163A63);color:#fff;border:none;box-shadow:0 12px 28px rgba(11,25,44,.2)">
               <div class="between">
                 <div class="row">
                   <div class="tp-logo"><img src="logo.jpg" alt="TECH POINT Logo" /></div>
                   <div><div style="font-weight:800;font-size:1rem">About D.Tech Point AI Coach</div><div style="font-size:.74rem;color:#7DD3FC;font-weight:700">TECH POINT • IT / ERP TRAINING</div></div>
                 </div>
-                <span class="pill pill-sky" id="aboutVersionTag">v1.2.0</span>
+                <span class="pill pill-sky" id="aboutVersionTag">v1.3.0</span>
               </div>
               <p style="margin-top:12px;font-size:.94rem;font-weight:700" id="aboutNoticeText">Welcome to D.Tech Point! Practice 2 minutes daily.</p>
               <div class="between" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18)">
                 <div><span style="font-size:.76rem;color:#BAE6FD">App Status: </span><b style="font-size:.8rem" id="pwaStatusText">Browser Mode</b></div>
                 <div class="row">
                   <button class="btn-primary btn-sm hidden" id="installAppBtn">Install App</button>
-                  <button class="btn-danger btn-sm" id="openResetModalBtn">Reset Progress</button>
                   <button class="btn-danger btn-sm" id="openResetModalBtn">Reset Progress</button>
                   <button class="btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)" id="logoutBtn">Log Out</button>
                 </div>
@@ -594,7 +736,7 @@
       meera: { poster: "meera.png", idleVideo: "", talkVideo: "", idleStart: 0, idleEnd: null, talkStart: 0, talkEnd: null },
       demoVideos: { aryanDoIntroId: "", aryanDontIntroId: "" }
     };
-    const DEFAULT_PROXY_PATH = "/api/gemini", APP_VERSION = "1.2.0", DAILY_GOAL_SEC = 120;
+    const DEFAULT_PROXY_PATH = "/api/gemini", APP_VERSION = "1.3.0", DAILY_GOAL_SEC = 120;
     const el = (id) => document.getElementById(id);
     const loadJSON = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
     const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
@@ -604,7 +746,7 @@
     const state = {
       name: localStorage.getItem("dt_name") || "", batch: localStorage.getItem("dt_batch") || "TECH POINT",
       coach: "aryan", mode: "Self Intro", tone: "polite",
-      speed: localStorage.getItem("dt_coach_speed") || "0.86", helpLang: localStorage.getItem("dt_help_lang") || "hinglish",
+      speed: localStorage.getItem("dt_coach_speed") || "1", helpLang: localStorage.getItem("dt_help_lang") || "hinglish",
       lastScore: 80, lastSub: { fluency: 78, grammar: 76, confidence: 80, vocab: 75 },
       lastBetter: "", lastSimple: "", lastCasual: "", lastCoachSpeech: "",
       history: loadJSON("dt_history", []), mistakes: loadJSON("dt_mistakes", []),
@@ -614,7 +756,7 @@
       favQuotes: loadJSON("dt_fav_quotes", []), customDd: loadJSON("dt_custom_dosdonts", []), customWords: loadJSON("dt_vocab_saved", []),
       proxyUrl: localStorage.getItem("dt_proxy") || "", apiKey: localStorage.getItem("dt_key") || "",
       listening: false, recognition: null, listenStartMs: 0, challengeTimer: null, challengeIdx: 0,
-      motCat: "Daily Spark", motIdx: 0, showingFavsOnly: false, currentQuote: null, deferredInstallPrompt: null
+      motCat: "Daily Spark", motIdx: 0, showingFavsOnly: false, currentQuote: null
     };
     if (state.history.length) {
       const l = state.history[state.history.length - 1];
@@ -756,8 +898,7 @@
       if (!m.idleVideo) return;
       idleV.muted = talkV.muted = idleV.defaultMuted = talkV.defaultMuted = true;
       idleV.volume = talkV.volume = 0;
-      idleV.setAttribute("muted", "");
-      talkV.setAttribute("muted", "");
+      idleV.setAttribute("muted", ""); talkV.setAttribute("muted", "");
       idleV.poster = talkV.poster = m.poster;
       bindTrimLoop(idleV, m.idleStart, m.idleEnd, true);
       if (m.talkVideo) bindTrimLoop(talkV, m.talkStart, m.talkEnd, false);
@@ -765,7 +906,6 @@
       if (m.talkVideo && talkV.src !== m.talkVideo) talkV.src = m.talkVideo;
       idleV.classList.add("is-active"); talkV.classList.remove("is-active");
       idleV.play().then(() => pb.classList.add("hidden")).catch(() => pb.classList.remove("hidden"));
-  
     }
     function setStageSpeaking(on) {
       el("coachStage").classList.toggle("speaking", on);
@@ -783,157 +923,76 @@
     el("tapPlayVideoBtn").onclick = () => { el("coachIdleVideo").muted = true; el("coachIdleVideo").play().then(() => el("tapPlayVideoBtn").classList.add("hidden")).catch(() => showToast("Check internet connection")); };
     el("coachImg").onerror = () => { if (!COACH_MEDIA[state.coach]?.idleVideo) { el("coachImg").classList.add("hidden"); el("coachFallback").classList.remove("hidden"); } };
 
-  // ---- TTS Voice (fixed for Android + Voice Picker) ----
-    let voices = [];
-    let selectedVoiceURI = localStorage.getItem("dt_voice_uri") || "";
-
+    // ---- Fast Cached MP3 TTS ----
+    let voices = [], selectedVoiceURI = localStorage.getItem("dt_voice_uri") || "";
     function populateVoices() {
       if (!("speechSynthesis" in window)) return;
       voices = speechSynthesis.getVoices() || [];
       const sel = el("voiceSelect");
       if (!sel || !voices.length) return;
       const sorted = [...voices].sort((a, b) => {
-        const score = (v) => {
-          const l = (v.lang || "").toLowerCase();
-          if (l.includes("en-in")) return 0;
-          if (l.includes("hi-in")) return 1;
-          if (l.startsWith("en")) return 2;
-          return 3;
-        };
-        return score(a) - score(b);
+        const s = (v) => { const l = (v.lang || "").toLowerCase(); if (l.includes("en-in")) return 0; if (l.includes("hi-in")) return 1; if (l.startsWith("en")) return 2; return 3; };
+        return s(a) - s(b);
       });
-      sel.innerHTML = sorted.map(v =>
-        `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)} (${escHtml(v.lang)})</option>`
-      ).join("");
-      if (selectedVoiceURI && sorted.some(v => v.voiceURI === selectedVoiceURI)) {
-        sel.value = selectedVoiceURI;
-      } else {
+      sel.innerHTML = sorted.map(v => `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)} (${escHtml(v.lang)})</option>`).join("");
+      if (selectedVoiceURI && sorted.some(v => v.voiceURI === selectedVoiceURI)) sel.value = selectedVoiceURI;
+      else {
         const best = sorted.find(v => v.lang.toLowerCase().includes("en-in") && /male|ravi|prabhat|rishi|ind/i.test(v.name)) || sorted[0];
         if (best) { sel.value = best.voiceURI; selectedVoiceURI = best.voiceURI; }
       }
-      sel.onchange = () => {
-        selectedVoiceURI = sel.value;
-        localStorage.setItem("dt_voice_uri", selectedVoiceURI);
-        showToast("Voice updated!");
-      };
+      sel.onchange = () => { selectedVoiceURI = sel.value; localStorage.setItem("dt_voice_uri", selectedVoiceURI); showToast("Voice updated!"); };
     }
+    if ("speechSynthesis" in window) { populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; setTimeout(populateVoices, 600); }
 
-    if ("speechSynthesis" in window) {
-      populateVoices();
-      speechSynthesis.onvoiceschanged = populateVoices;
-      setTimeout(populateVoices, 600);
-    }
-let coachAudio = null;
-    const ttsCache = new Map(); // Instant playback cache
+    let coachAudio = null;
+    const ttsCache = new Map();
 
     const stopSpeaking = () => {
-      if (coachAudio) {
-        try { coachAudio.pause(); coachAudio.currentTime = 0; } catch {}
-        coachAudio = null;
-      }
-      if ("speechSynthesis" in window) {
-        try { speechSynthesis.cancel(); } catch {}
-      }
-      setStageSpeaking(false);
-      el("stageStateText").textContent = "Ready to listen";
-      el("audioStatus").textContent = "Voice: Ready";
+      if (coachAudio) { try { coachAudio.pause(); coachAudio.currentTime = 0; } catch {} coachAudio = null; }
+      if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch {} }
+      setStageSpeaking(false); el("stageStateText").textContent = "Ready to listen"; el("audioStatus").textContent = "Voice: Ready";
     };
-
-    function playAudioSrc(src, text, lang) {
+    function playAudioSrc(src) {
       return new Promise((resolve, reject) => {
-        const audio = new Audio(src);
-        coachAudio = audio;
-        audio.onplay = () => {
-          setStageSpeaking(true);
-          el("stageStateText").textContent = "Coach speaking...";
-          el("audioStatus").textContent = "Voice: Sarvam AI";
-        };
-        audio.onended = () => {
-          coachAudio = null;
-          setStageSpeaking(false);
-          el("stageStateText").textContent = "Ready to listen";
-          el("audioStatus").textContent = "Voice: Ready";
-          resolve();
-        };
-        audio.onerror = () => {
-          coachAudio = null;
-          reject(new Error("Audio play failed"));
-        };
+        const audio = new Audio(src); coachAudio = audio;
+        audio.onplay = () => { setStageSpeaking(true); el("stageStateText").textContent = "Coach speaking..."; el("audioStatus").textContent = "Voice: Sarvam AI"; };
+        audio.onended = () => { coachAudio = null; setStageSpeaking(false); el("stageStateText").textContent = "Ready to listen"; el("audioStatus").textContent = "Voice: Ready"; resolve(); };
+        audio.onerror = () => { coachAudio = null; reject(new Error("Audio play failed")); };
         audio.play().catch(reject);
       });
     }
-
     function fallbackBrowserTTS(text, lang = "en-IN") {
       if (!("speechSynthesis" in window)) return;
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = +state.speed || 1.0;
-      u.pitch = 0.96;
-      u.volume = 1;
-      u.lang = lang;
+      const u = new SpeechSynthesisUtterance(text); u.rate = +state.speed || 1.0; u.pitch = 0.96; u.volume = 1; u.lang = lang;
       if (!voices.length) populateVoices();
-      const chosen = voices.find(v => v.voiceURI === selectedVoiceURI);
-      if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
-      u.onstart = () => {
-        setStageSpeaking(true);
-        el("stageStateText").textContent = "Coach speaking...";
-        el("audioStatus").textContent = "Voice: Device TTS";
-      };
-      u.onend = u.onerror = () => {
-        setStageSpeaking(false);
-        el("stageStateText").textContent = "Ready to listen";
-        el("audioStatus").textContent = "Voice: Ready";
-      };
-      setTimeout(() => {
-        try { speechSynthesis.resume(); } catch {}
-        speechSynthesis.speak(u);
-      }, 150);
+      const chosen = voices.find(v => v.voiceURI === selectedVoiceURI); if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
+      u.onstart = () => { setStageSpeaking(true); el("stageStateText").textContent = "Coach speaking..."; el("audioStatus").textContent = "Voice: Device TTS"; };
+      u.onend = u.onerror = () => { setStageSpeaking(false); el("stageStateText").textContent = "Ready to listen"; el("audioStatus").textContent = "Voice: Ready"; };
+      setTimeout(() => { try { speechSynthesis.resume(); } catch {} speechSynthesis.speak(u); }, 150);
     }
-
     async function speakText(text, lang = "en-IN") {
-      if (!text) return;
-      stopSpeaking();
-
+      if (!text) return; stopSpeaking();
       const pace = Math.max(0.75, Math.min(1.25, +state.speed || 1.0));
       const cacheKey = `${lang}|${pace}|${text.trim()}`;
-
-      // 1. Instant play from memory cache (0 seconds delay!)
-      if (ttsCache.has(cacheKey)) {
-        try {
-          await playAudioSrc(ttsCache.get(cacheKey), text, lang);
-          return;
-        } catch {}
-      }
-
-      el("audioStatus").textContent = "Voice: Loading...";
-      el("stageStateText").textContent = "Preparing voice...";
-
+      if (ttsCache.has(cacheKey)) { try { await playAudioSrc(ttsCache.get(cacheKey)); return; } catch {} }
+      el("audioStatus").textContent = "Voice: Loading..."; el("stageStateText").textContent = "Preparing voice...";
       try {
-        const res = await fetch("/.netlify/functions/tts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, lang, pace })
-        });
+        const res = await fetch("/.netlify/functions/tts", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text, lang, pace }) });
         if (!res.ok) throw new Error("TTS API error");
-        const data = await res.json();
-        if (!data?.audioBase64) throw new Error("No audio");
-
-        const mime = data.mime || "audio/mpeg";
-        const src = `data:${mime};base64,${data.audioBase64}`;
-        ttsCache.set(cacheKey, src); // Save for instant replay
-
-        await playAudioSrc(src, text, lang);
-      } catch {
-        // Automatic fallback to device voice if credits finish or offline
-        fallbackBrowserTTS(text, lang);
-      }
+        const data = await res.json(); if (!data?.audioBase64) throw new Error("No audio");
+        const src = `data:${data.mime || "audio/mpeg"};base64,${data.audioBase64}`;
+        ttsCache.set(cacheKey, src); await playAudioSrc(src);
+      } catch { fallbackBrowserTTS(text, lang); }
     }
-
     el("testVoiceBtn").onclick = () => speakText(`Hello ${state.name || "friend"}! I am Coach Aryan from TECH POINT. Let us practice simple English together.`);
     el("stopVoiceBtn").onclick = stopSpeaking;
-       // ---- Navigation ----
+    el("speedSelect").onchange = () => { state.speed = el("speedSelect").value; localStorage.setItem("dt_coach_speed", state.speed); };
+    el("langHelpSelect").onchange = () => { state.helpLang = el("langHelpSelect").value; localStorage.setItem("dt_help_lang", state.helpLang); };
+
+    // ---- Navigation ----
     function switchTab(t) {
       document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
-      el("tab-" + t)?.classList.remove("hidden");
+      const view = el("tab-" + t); if (view) { view.classList.remove("hidden"); view.style.animation = "none"; void view.offsetWidth; view.style.animation = ""; }
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       if (t === "scorecard") renderScoreCard();
       if (t === "dosdonts") renderDD();
@@ -942,15 +1001,13 @@ let coachAudio = null;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll(".nav-tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    el("openCardBtn").onclick = () => { if (el("appShell").classList.contains("hidden")) enterStudio("Student","TECH POINT"); switchTab("scorecard"); };
-    el("openSettingsBtn").onclick = () => { if (el("appShell").classList.contains("hidden")) enterStudio("Student","TECH POINT"); switchTab("settings"); };
+    el("openCardBtn").onclick = () => { if (!el("appShell").classList.contains("hidden")) switchTab("scorecard"); };
+    el("openSettingsBtn").onclick = () => { if (!el("appShell").classList.contains("hidden")) switchTab("settings"); };
     el("jumpScoreBtn").onclick = () => switchTab("scorecard");
     el("scPracticeBtn").onclick = () => switchTab("coach");
     document.querySelectorAll("#settingsSubTabs .chip").forEach(b => b.onclick = () => {
-      document.querySelectorAll("#settingsSubTabs .chip").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      document.querySelectorAll(".settings-sub").forEach(s => s.classList.add("hidden"));
-      el("sub-" + b.dataset.sub).classList.remove("hidden");
+      document.querySelectorAll("#settingsSubTabs .chip").forEach(x => x.classList.remove("active")); b.classList.add("active");
+      document.querySelectorAll(".settings-sub").forEach(s => s.classList.add("hidden")); el("sub-" + b.dataset.sub).classList.remove("hidden");
       renderSettings();
     });
 
@@ -978,26 +1035,21 @@ let coachAudio = null;
     const activeStreak = () => (state.lastPracticeDate === dayKey() || state.lastPracticeDate === dayKey(-1)) ? state.streak : 0;
     const addSec = (s) => { state.todaySeconds = Math.min(3600, state.todaySeconds + s); localStorage.setItem("dt_goal", JSON.stringify({ date: dayKey(), seconds: state.todaySeconds })); renderProgress(); };
     const markStreak = () => {
-      const t = dayKey(), y = dayKey(-1);
-      if (state.lastPracticeDate === t) return;
-      state.streak = state.lastPracticeDate === y ? state.streak + 1 : 1;
-      state.lastPracticeDate = t; if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      const t = dayKey(), y = dayKey(-1); if (state.lastPracticeDate === t) return;
+      state.streak = state.lastPracticeDate === y ? state.streak + 1 : 1; state.lastPracticeDate = t;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
       localStorage.setItem("dt_streak", state.streak); localStorage.setItem("dt_best_streak", state.bestStreak); localStorage.setItem("dt_last_practice_date", t);
     };
     const levelLabel = (r, a) => r >= 15 && a >= 85 ? "Pro Communicator" : r >= 8 && a >= 78 ? "Confident Speaker" : r >= 3 ? "Rising Speaker" : "Starter";
     function renderProgress() {
-      el("streakCount").textContent = activeStreak();
-      el("miniGoalText").textContent = `${Math.min(state.todaySeconds, DAILY_GOAL_SEC)}s`;
-      el("sessionCountPill").textContent = `${state.history.length} rounds`;
-      el("favCountTop").textContent = state.favQuotes.length;
+      el("streakCount").textContent = activeStreak(); el("miniGoalText").textContent = `${Math.min(state.todaySeconds, DAILY_GOAL_SEC)}s`;
+      el("sessionCountPill").textContent = `${state.history.length} rounds`; el("favCountTop").textContent = state.favQuotes.length;
       el("mistakesList").innerHTML = state.mistakes.length ? state.mistakes.map(m => `<div class="mistake-item">• ${escHtml(m)}</div>`).join("") : "Your common slip-ups will appear here for quick revision.";
     }
 
     // ---- Check Answer ----
-    logPracticeToSupabase(state.mode, res.score, 30);
     async function checkAnswer() {
-      const raw = el("answerInput").value.trim();
-      if (!raw) return showToast("Please speak or type a short sentence first.");
+      const raw = el("answerInput").value.trim(); if (!raw) return showToast("Please speak or type a short sentence first.");
       const fillers = countFillers(raw), words = raw.split(/\s+/).filter(Boolean);
       let s = raw, notes = [];
       [[/\bi am having\b/gi,"I have","Use 'I have' instead of 'I am having'."],[/\bdidn['’]?t went\b/gi,"didn't go","Use 'go' after 'didn't'."],[/\brevert back\b/gi,"reply","Use 'reply' instead of 'revert back'."],[/\bmyself ([a-z]+)/gi,"My name is $1","Start intro with 'My name is...'."],[/\bpass ?out\b/gi,"graduated","Use 'graduated' instead of 'pass out'."]].forEach(([re,fx,en]) => { if (re.test(s)) { s = s.replace(re,fx); notes.push(en); if (!state.mistakes.includes(en)) state.mistakes = [en, ...state.mistakes].slice(0,10); } });
@@ -1031,6 +1083,7 @@ let coachAudio = null;
       el("subScoreMiniPills").innerHTML = `<span class="pill">Fluency ${res.sub.fluency}</span><span class="pill">Grammar ${res.sub.grammar}</span><span class="pill">Confidence ${res.sub.confidence}</span><span class="pill">Vocab ${res.sub.vocab}</span>`;
       el("betterText").textContent = state.tone === "polite" ? res.better : res.casual;
       el("explainText").textContent = res.explain; el("swapText").textContent = res.swaps; el("followUpText").textContent = res.followUp;
+      logPracticeToSupabase(state.mode, res.score, 30);
       renderProgress(); speakText(state.lastCoachSpeech);
     }
     el("checkBtn").onclick = checkAnswer;
@@ -1120,16 +1173,16 @@ let coachAudio = null;
     function drawCard() {
       const c = el("scoreCanvas"), ctx = c.getContext("2d");
       const avg = state.history.length ? Math.round(state.history.reduce((a,b) => a + (+b.score||0), 0) / state.history.length) : state.lastScore;
-      ctx.fillStyle="#F1F7FC"; ctx.fillRect(0,0,1080,1350); ctx.fillStyle="#0B2545"; ctx.fillRect(0,0,1080,290); ctx.fillStyle="#0EA5E9"; ctx.fillRect(0,280,1080,14);
+      ctx.fillStyle="#F1F7FC"; ctx.fillRect(0,0,1080,1350); ctx.fillStyle="#0B192C"; ctx.fillRect(0,0,1080,290); ctx.fillStyle="#007AFF"; ctx.fillRect(0,280,1080,14);
       ctx.fillStyle="#fff"; ctx.font="bold 60px Arial"; ctx.fillText("D.Tech AI Coach",80,130); ctx.fillStyle="#7DD3FC"; ctx.font="bold 28px Arial"; ctx.fillText("TECH POINT • IT / ERP TRAINING",80,188);
-      ctx.fillStyle="#0B2545"; ctx.font="bold 50px Arial"; ctx.fillText((state.name||"Student").slice(0,24),80,395); ctx.fillStyle="#526D82"; ctx.font="30px Arial"; ctx.fillText(`Batch: ${state.batch} • Level: ${levelLabel(state.history.length,avg)}`,80,448);
+      ctx.fillStyle="#0B192C"; ctx.font="bold 50px Arial"; ctx.fillText((state.name||"Student").slice(0,24),80,395); ctx.fillStyle="#526D82"; ctx.font="30px Arial"; ctx.fillText(`Batch: ${state.batch} • Level: ${levelLabel(state.history.length,avg)}`,80,448);
       ctx.fillStyle="#fff"; ctx.fillRect(80,495,920,265); ctx.strokeStyle="#D5E6F5"; ctx.lineWidth=4; ctx.strokeRect(80,495,920,265);
-      ctx.fillStyle="#0284C7"; ctx.font="bold 28px Arial"; ctx.fillText("FLUENCY & CONFIDENCE SCORE",125,562); ctx.fillStyle="#0B2545"; ctx.font="bold 148px Arial"; ctx.fillText(`${state.lastScore}/100`,125,718);
+      ctx.fillStyle="#007AFF"; ctx.font="bold 28px Arial"; ctx.fillText("FLUENCY & CONFIDENCE SCORE",125,562); ctx.fillStyle="#0B192C"; ctx.font="bold 148px Arial"; ctx.fillText(`${state.lastScore}/100`,125,718);
       let y = 825; [["Fluency",state.lastSub.fluency],["Grammar",state.lastSub.grammar],["Confidence",state.lastSub.confidence],["Vocabulary",state.lastSub.vocab]].forEach(([l,v]) => {
-        ctx.fillStyle="#102A43"; ctx.font="bold 28px Arial"; ctx.fillText(l,80,y); ctx.fillText(`${v}%`,920,y);
-        ctx.fillStyle="#D5E6F5"; ctx.fillRect(80,y+14,920,20); ctx.fillStyle="#0EA5E9"; ctx.fillRect(80,y+14,Math.round(9.2*v),20); y += 82;
+        ctx.fillStyle="#0F172A"; ctx.font="bold 28px Arial"; ctx.fillText(l,80,y); ctx.fillText(`${v}%`,920,y);
+        ctx.fillStyle="#D5E6F5"; ctx.fillRect(80,y+14,920,20); ctx.fillStyle="#007AFF"; ctx.fillRect(80,y+14,Math.round(9.2*v),20); y += 82;
       });
-      ctx.fillStyle="#0B2545"; ctx.font="bold 28px Arial"; ctx.fillText(`Streak: ${activeStreak()}d  •  Best: ${state.bestStreak}d  •  Rounds: ${state.history.length}`,80,1205);
+      ctx.fillStyle="#0B192C"; ctx.font="bold 28px Arial"; ctx.fillText(`Streak: ${activeStreak()}d  •  Best: ${state.bestStreak}d  •  Rounds: ${state.history.length}`,80,1205);
       ctx.font="25px Arial"; ctx.fillStyle="#526D82"; ctx.fillText("D.Tech Point Official • Engineered by Pranav Rohidas Gawali",80,1285);
     }
     function renderScoreCard() {
@@ -1154,7 +1207,7 @@ let coachAudio = null;
       const sa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
       el("pwaStatusText").textContent = sa ? "Installed App (PWA)" : "Browser Mode";
       const ws = [...state.customWords, ...DEFAULT_WORDS];
-      el("wordsGrid").innerHTML = ws.map((w, i) => `<div class="word-card"><div class="between"><b>${escHtml(w.word)}</b><button class="btn-soft btn-xs" data-wh="${i}">▶</button></div><div style="font-size:.8rem">${escHtml(w.meaning)}</div><div style="font-size:.76rem;color:var(--sky-dark)">"${escHtml(w.example)}"</div><div style="font-size:.72rem;color:var(--muted)">${escHtml(w.hint||"")}</div></div>`).join("");
+      el("wordsGrid").innerHTML = ws.map((w, i) => `<div class="word-card"><div class="between"><b>${escHtml(w.word)}</b><button class="btn-soft btn-xs" data-wh="${i}">▶</button></div><div style="font-size:.8rem">${escHtml(w.meaning)}</div><div style="font-size:.76rem;color:var(--sky)">"${escHtml(w.example)}"</div><div style="font-size:.72rem;color:var(--muted)">${escHtml(w.hint||"")}</div></div>`).join("");
       el("wordsGrid").querySelectorAll("[data-wh]").forEach(b => b.onclick = () => speakText(`${ws[+b.dataset.wh].word}. ${ws[+b.dataset.wh].example}`));
       el("grammarList").innerHTML = GRAMMAR_CHEAT.map(([a,b]) => `<div class="grammar-row"><div style="color:var(--err)">✕ ${escHtml(a)}</div><div style="color:var(--ok);font-weight:700">✓ ${escHtml(b)}</div></div>`).join("");
       el("savedFavCount").textContent = `${state.favQuotes.length} saved`;
@@ -1174,7 +1227,8 @@ let coachAudio = null;
     el("openResetModalBtn").onclick = () => el("resetModal").classList.remove("hidden");
     el("cancelResetBtn").onclick = () => el("resetModal").classList.add("hidden");
     el("confirmResetBtn").onclick = () => { ["dt_history","dt_mistakes","dt_streak","dt_best_streak","dt_last_practice_date","dt_goal","dt_fav_quotes","dt_custom_dosdonts","dt_vocab_saved"].forEach(k => localStorage.removeItem(k)); location.reload(); };
-// ---- Dark / Light Mode Toggle ----
+
+    // ---- Dark / Light Mode Toggle ----
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark", isDark);
@@ -1183,10 +1237,8 @@ let coachAudio = null;
       localStorage.setItem("dt_theme", isDark ? "dark" : "light");
     }
     applyTheme(localStorage.getItem("dt_theme") || "light");
-    el("themeToggleBtn").onclick = () => {
-      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
-    };
-    
+    el("themeToggleBtn").onclick = () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+
     // ---- Supabase Open Signup, Login & Practice Tracking ----
     const SUPABASE_URL = "https://eslejeqckmqrpkwldmcz.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzbGVqZXFja21xcnBrd2xkbWN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MzczMTQsImV4cCI6MjExNDAxMzMxNH0.w5FoIM1Lau-3KX0FvTNyJcKpEfSRWhfE7ajHWkqUtlg";
@@ -1205,9 +1257,7 @@ let coachAudio = null;
       const password = el("authPassword").value.trim();
       if (!email || password.length < 6) return showToast("Enter valid email & 6+ char password");
 
-      el("authSubmitBtn").disabled = true;
-      el("authSubmitBtn").textContent = "Please wait...";
-
+      el("authSubmitBtn").disabled = true; el("authSubmitBtn").textContent = "Please wait...";
       try {
         if (isSignupMode) {
           const name = el("studentName").value.trim() || "Student";
@@ -1235,23 +1285,27 @@ let coachAudio = null;
     };
 
     async function logPracticeToSupabase(mode, score, durationSeconds = 30) {
-      const { data: { user } } = await sb.auth.getUser();
-      if (!user) return;
-      await sb.from("practice_logs").insert({
-        user_id: user.id,
-        student_name: state.name,
-        batch: state.batch,
-        mode,
-        score,
-        duration_seconds: durationSeconds
-      });
+      try {
+        const { data: { user } } = await sb.auth.getUser();
+        if (!user) return;
+        await sb.from("practice_logs").insert({
+          user_id: user.id,
+          student_name: state.name,
+          batch: state.batch,
+          mode,
+          score,
+          duration_seconds: durationSeconds
+        });
+      } catch {}
     }
+
     el("logoutBtn").onclick = async () => {
       await sb.auth.signOut();
       localStorage.removeItem("dt_name");
       localStorage.removeItem("dt_batch");
       location.reload();
     };
+
     // ---- Boot ----
     function enterStudio(n, b) {
       state.name = n || "Student"; state.batch = b || "TECH POINT";
@@ -1260,7 +1314,6 @@ let coachAudio = null;
       el("speedSelect").value = state.speed; el("langHelpSelect").value = state.helpLang; el("aboutVersionTag").textContent = "v" + APP_VERSION;
       initCoachMedia(); renderProgress(); renderDD(); setHero(OFFLINE_QUOTES[0]); renderMot();
     }
- 
     if (state.name) enterStudio(state.name, state.batch);
 
     if ("serviceWorker" in navigator) {
