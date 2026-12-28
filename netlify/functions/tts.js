@@ -12,7 +12,7 @@ export async function handler(event) {
     const body = JSON.parse(event.body || "{}");
     const text = String(body.text || "").trim().slice(0, 500);
     const langCode = String(body.lang || "en-IN");
-    const pace = Math.max(0.75, Math.min(1.25, Number(body.pace) || 0.92));
+    const pace = Math.max(0.75, Math.min(1.25, Number(body.pace) || 1.0));
 
     if (!text) {
       return { statusCode: 400, body: JSON.stringify({ error: "Empty text" }) };
@@ -27,9 +27,10 @@ export async function handler(event) {
       body: JSON.stringify({
         inputs: [text],
         target_language_code: langCode,
-        speaker: "shubh", // Natural Indian male voice (Sarvam AI)
+        speaker: "shubh",
         pace,
-        model: "bulbul:v3"
+        model: "bulbul:v3",
+        output_audio_codec: "mp3" // Much smaller & faster download
       })
     });
 
@@ -46,8 +47,11 @@ export async function handler(event) {
 
     return {
       statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ audioBase64 })
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "public, max-age=86400"
+      },
+      body: JSON.stringify({ audioBase64, mime: "audio/mpeg" })
     };
   } catch (err) {
     return { statusCode: 500, body: JSON.stringify({ error: String(err) }) };
