@@ -145,6 +145,48 @@
     .tp-logo{position:relative;display:inline-block;flex-shrink:0;width:40px;height:40px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--border)}
     .tp-logo-lg{width:64px;height:64px;border-radius:16px}
     .tp-logo img{position:absolute;width:225%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-35.5%);display:block}
+
+/* ---- Dark Mode Theme ---- */
+    body.dark {
+      --white: #112240;
+      --ice: #0A192F;
+      --ice-2: #172A45;
+      --navy: #E6F1FF;
+      --navy-2: #1D3557;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --border: #233554;
+      --shadow: 0 10px 28px rgba(0,0,0,.4);
+    }
+    body.dark {
+      background: linear-gradient(180deg, #071324 0%, #0A192F 50%, #112240 100%);
+    }
+    body.dark .app-nav {
+      background: rgba(17, 34, 64, 0.94);
+    }
+    body.dark .nav-tab.active,
+    body.dark .coach-tab.active,
+    body.dark .btn-navy,
+    body.dark .pill-navy {
+      background: #0EA5E9;
+      color: #071324;
+      border-color: #0EA5E9;
+    }
+    body.dark input,
+    body.dark select,
+    body.dark textarea {
+      background: #0A192F;
+      color: #E2E8F0;
+      border-color: #233554;
+    }
+    body.dark .stage-status {
+      background: rgba(7, 19, 36, 0.88);
+    }
+    body.dark .modal {
+      background: #112240;
+      color: #E2E8F0;
+    }
+    
   </style>
 </head>
 <body>
@@ -160,6 +202,7 @@
       <div class="header-actions">
         <span id="aiStatus" class="pill">AI: Auto</span>
         <span id="audioStatus" class="pill">Voice: Ready</span>
+        <button class="btn-ghost btn-sm" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙 Dark</button>
         <button class="btn-soft btn-sm" id="openCardBtn">Score Card</button>
         <button class="btn-ghost btn-sm" id="openSettingsBtn">Settings</button>
       </div>
