@@ -531,6 +531,8 @@
                 <div class="row">
                   <button class="btn-primary btn-sm hidden" id="installAppBtn">Install App</button>
                   <button class="btn-danger btn-sm" id="openResetModalBtn">Reset Progress</button>
+                  <button class="btn-danger btn-sm" id="openResetModalBtn">Reset Progress</button>
+                  <button class="btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.35)" id="logoutBtn">Log Out</button>
                 </div>
               </div>
               <div style="font-size:.73rem;color:#CBD5E1;margin-top:10px">D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali</div>
@@ -992,6 +994,7 @@ let coachAudio = null;
     }
 
     // ---- Check Answer ----
+    logPracticeToSupabase(state.mode, res.score, 30);
     async function checkAnswer() {
       const raw = el("answerInput").value.trim();
       if (!raw) return showToast("Please speak or type a short sentence first.");
@@ -1243,7 +1246,12 @@ let coachAudio = null;
         duration_seconds: durationSeconds
       });
     }
-    
+    el("logoutBtn").onclick = async () => {
+      await sb.auth.signOut();
+      localStorage.removeItem("dt_name");
+      localStorage.removeItem("dt_batch");
+      location.reload();
+    };
     // ---- Boot ----
     function enterStudio(n, b) {
       state.name = n || "Student"; state.batch = b || "TECH POINT";
@@ -1252,8 +1260,7 @@ let coachAudio = null;
       el("speedSelect").value = state.speed; el("langHelpSelect").value = state.helpLang; el("aboutVersionTag").textContent = "v" + APP_VERSION;
       initCoachMedia(); renderProgress(); renderDD(); setHero(OFFLINE_QUOTES[0]); renderMot();
     }
-    el("startBtn").onclick = () => enterStudio(el("studentName").value.trim(), el("studentBatch").value.trim());
-    el("demoBtn").onclick = () => enterStudio("Pranav", "D.Tech Demo");
+ 
     if (state.name) enterStudio(state.name, state.batch);
 
     if ("serviceWorker" in navigator) {
