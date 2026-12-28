@@ -213,17 +213,34 @@
 
     <section id="entryScreen" class="card entry">
       <div class="tp-logo tp-logo-lg"><img src="logo.jpg" alt="TECH POINT Logo" /></div>
-      <h1>Speak English With Confidence</h1>
-      <p>Practice simple everyday Indian English with <b>Coach Aryan</b>. No login needed.</p>
-      <div class="field"><label for="studentName">Your Name</label><input id="studentName" type="text" placeholder="e.g. Rohan Patil" /></div>
-      <div class="field"><label for="studentBatch">Your Batch / Class</label><input id="studentBatch" type="text" placeholder="e.g. ERP Morning Batch" /></div>
+      <h1>D.Tech AI Coach</h1>
+      <p>Sign up or log in to track your daily English speaking progress.</p>
+
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" placeholder="student@example.com" />
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="Min 6 characters" />
+      </div>
+      <div id="signupExtraFields" class="hidden">
+        <div class="field">
+          <label for="studentName">Your Name</label>
+          <input id="studentName" type="text" placeholder="e.g. Rohan Patil" />
+        </div>
+        <div class="field">
+          <label for="studentBatch">Your Batch / Class</label>
+          <input id="studentBatch" type="text" placeholder="e.g. ERP Morning Batch" />
+        </div>
+      </div>
+
       <div class="entry-actions">
-        <button class="btn-primary" id="startBtn">Enter Practice Studio</button>
-        <button class="btn-soft" id="demoBtn">Try Demo Now</button>
+        <button class="btn-primary" id="authSubmitBtn">Log In</button>
+        <button class="btn-soft" id="toggleAuthModeBtn">New student? Create Account</button>
       </div>
       <div class="credit-badge">D.Tech Point Official Practice Portal • Engineered by Pranav Rohidas Gawali</div>
     </section>
-
     <main id="appShell" class="hidden">
       <div class="nav-wrap">
         <nav class="app-nav" aria-label="Primary Navigation">
@@ -1166,6 +1183,67 @@ let coachAudio = null;
     el("themeToggleBtn").onclick = () => {
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     };
+    
+    // ---- Supabase Open Signup, Login & Practice Tracking ----
+    const SUPABASE_URL = "https://eslejeqckmqrpkwldmcz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzbGVqZXFja21xcnBrd2xkbWN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MzczMTQsImV4cCI6MjExNDAxMzMxNH0.w5FoIM1Lau-3KX0FvTNyJcKpEfSRWhfE7ajHWkqUtlg";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let isSignupMode = false;
+    el("toggleAuthModeBtn").onclick = () => {
+      isSignupMode = !isSignupMode;
+      el("signupExtraFields").classList.toggle("hidden", !isSignupMode);
+      el("authSubmitBtn").textContent = isSignupMode ? "Sign Up & Start" : "Log In";
+      el("toggleAuthModeBtn").textContent = isSignupMode ? "Already have an account? Log In" : "New student? Create Account";
+    };
+
+    el("authSubmitBtn").onclick = async () => {
+      const email = el("authEmail").value.trim();
+      const password = el("authPassword").value.trim();
+      if (!email || password.length < 6) return showToast("Enter valid email & 6+ char password");
+
+      el("authSubmitBtn").disabled = true;
+      el("authSubmitBtn").textContent = "Please wait...";
+
+      try {
+        if (isSignupMode) {
+          const name = el("studentName").value.trim() || "Student";
+          const batch = el("studentBatch").value.trim() || "TECH POINT";
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.user) {
+            await sb.from("profiles").insert({ id: data.user.id, email, full_name: name, batch });
+            enterStudio(name, batch);
+          }
+          showToast("Account created!");
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          const { data: prof } = await sb.from("profiles").select("*").eq("id", data.user.id).single();
+          enterStudio(prof?.full_name || email.split("@")[0], prof?.batch || "TECH POINT");
+          showToast("Logged in!");
+        }
+      } catch (err) {
+        showToast(err.message || "Login failed");
+      } finally {
+        el("authSubmitBtn").disabled = false;
+        el("authSubmitBtn").textContent = isSignupMode ? "Sign Up & Start" : "Log In";
+      }
+    };
+
+    async function logPracticeToSupabase(mode, score, durationSeconds = 30) {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return;
+      await sb.from("practice_logs").insert({
+        user_id: user.id,
+        student_name: state.name,
+        batch: state.batch,
+        mode,
+        score,
+        duration_seconds: durationSeconds
+      });
+    }
+    
     // ---- Boot ----
     function enterStudio(n, b) {
       state.name = n || "Student"; state.batch = b || "TECH POINT";
