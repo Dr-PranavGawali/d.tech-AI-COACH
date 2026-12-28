@@ -1151,7 +1151,18 @@ let coachAudio = null;
     el("openResetModalBtn").onclick = () => el("resetModal").classList.remove("hidden");
     el("cancelResetBtn").onclick = () => el("resetModal").classList.add("hidden");
     el("confirmResetBtn").onclick = () => { ["dt_history","dt_mistakes","dt_streak","dt_best_streak","dt_last_practice_date","dt_goal","dt_fav_quotes","dt_custom_dosdonts","dt_vocab_saved"].forEach(k => localStorage.removeItem(k)); location.reload(); };
-
+// ---- Dark / Light Mode Toggle ----
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const btn = el("themeToggleBtn");
+      if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      localStorage.setItem("dt_theme", isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem("dt_theme") || "light");
+    el("themeToggleBtn").onclick = () => {
+      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+    };
     // ---- Boot ----
     function enterStudio(n, b) {
       state.name = n || "Student"; state.batch = b || "TECH POINT";
